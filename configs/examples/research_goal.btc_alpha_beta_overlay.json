@@ -1,0 +1,24 @@
+{
+  "research_goal": "针对BTC单资产日频数据，挖掘适合alpha与beta融合的动态暴露因子。目标是在保留长期上涨beta的前提下，通过趋势确认、超跌再进入、过热减仓和波动刹车实现优于buy and hold的收益回撤比。",
+  "market_scope": {
+    "primary": "binance_spot_btcusdt",
+    "future_targets": [
+      "binance_perpetual_btcusdt",
+      "okx_perpetual_btcusdt"
+    ]
+  },
+  "holding_period": {
+    "bar_frequency": "1d",
+    "expected_holding_days": 5
+  },
+  "risk_constraints": {
+    "target": "beat_buy_and_hold_with_lower_risk",
+    "max_turnover_hint": 0.35,
+    "max_drawdown_preference": "lower_than_baseline"
+  },
+  "acceptance_criteria": {
+    "must_have_backtest": true,
+    "must_have_alphalens_report": false,
+    "must_be_tracked_in_mlflow": true
+  }
+}

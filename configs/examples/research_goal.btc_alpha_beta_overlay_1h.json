@@ -1,0 +1,49 @@
+{
+  "research_goal": "针对BTC单资产1小时级数据，继续第二轮alpha研究，优先挖掘适合alpha与beta融合的动态暴露因子。目标是在保留中期上涨beta的前提下，通过短周期趋势延续、回撤后再启动、波动放大刹车与局部过热降权，提升收益回撤比并减少无效追涨。",
+  "market_scope": {
+    "primary": "okx_swap_btcusdt_1h",
+    "future_targets": [
+      "binance_spot_btcusdt_1h",
+      "binance_perpetual_btcusdt_1h"
+    ]
+  },
+  "holding_period": {
+    "bar_frequency": "1h",
+    "expected_holding_days": 3
+  },
+  "risk_constraints": {
+    "target": "beat_buy_and_hold_with_lower_risk",
+    "max_turnover_hint": 0.8,
+    "max_drawdown_preference": "lower_than_baseline"
+  },
+  "acceptance_criteria": {
+    "must_have_backtest": true,
+    "must_have_alphalens_report": false,
+    "must_be_tracked_in_mlflow": true
+  },
+  "regime_filter": {
+    "name": "manual_bull_windows",
+    "screening_scope": "regime",
+    "windows": [
+      {
+        "start": "2024-01-01",
+        "end": "2024-04-30"
+      },
+      {
+        "start": "2024-09-01",
+        "end": "2024-12-31"
+      },
+      {
+        "start": "2025-04-01",
+        "end": "2025-10-31"
+      }
+    ]
+  },
+  "candidate_roles": [
+    "beta_base",
+    "alpha_trend",
+    "alpha_reentry",
+    "alpha_overheat",
+    "vol_brake"
+  ]
+}

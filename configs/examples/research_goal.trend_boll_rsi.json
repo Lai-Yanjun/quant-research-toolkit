@@ -1,0 +1,27 @@
+{
+  "research_goal": "在单边趋势中通过布林带与RSI做动态仓位调节，目标是在风险更低的前提下优于简单买入持有",
+  "market_scope": {
+    "primary": "qlib_demo_equities",
+    "future_targets": [
+      "binance_perpetual",
+      "okx_perpetual",
+      "polymarket",
+      "cn_equities",
+      "us_equities"
+    ]
+  },
+  "holding_period": {
+    "bar_frequency": "1d",
+    "expected_holding_days": 5
+  },
+  "risk_constraints": {
+    "target": "beat_buy_and_hold_with_lower_risk",
+    "max_turnover_hint": 0.5,
+    "max_drawdown_preference": "lower_than_baseline"
+  },
+  "acceptance_criteria": {
+    "must_have_backtest": true,
+    "must_have_alphalens_report": true,
+    "must_be_tracked_in_mlflow": true
+  }
+}

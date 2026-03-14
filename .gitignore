@@ -1,0 +1,54 @@
+# 敏感
+.env
+.env.*
+!.env.example
+
+# 数据（保留 README）
+data/*
+!data/README.md
+
+# 实验产物（保留 README）
+experiments/tasks/*
+!experiments/tasks/README.md
+experiments/reports/*
+!experiments/reports/README.md
+experiments/artifacts/*
+!experiments/artifacts/README.md
+experiments/mlruns/
+
+# 日志（保留 README）
+logs/*
+!logs/README.md
+
+# 模型（保留 README）
+models/*
+!models/README.md
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+.eggs/
+dist/
+build/
+
+# 虚拟环境
+venv/
+.venv/
+env/
+.env/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# 缓存与临时
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.log
