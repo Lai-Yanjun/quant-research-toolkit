@@ -8,6 +8,12 @@
 - 让 Cursor Agent 可以按任务调用这些工具，而不是被迫走一条固定 pipeline
 - 保留统一的 contracts、artifacts、reports，方便多轮开发与复盘
 
+## Qlib 可用性
+
+- `pyqlib` 已固定在项目内的 `.conda-qlib` Python 3.11 环境中。
+- 当系统默认 `python` 为 3.12+ 时，执行 `python run_task.py ...` 会自动重启到兼容的 `.conda-qlib` 解释器。
+- Qlib provider 数据可通过 `scripts/bootstrap_qlib_data.py` 下载到 `data/qlib`。
+
 ## 工具箱概览
 
 项目以「工具适配器 + 任务型 CLI + 会话式报告」为中心，包含 9 个适配器：

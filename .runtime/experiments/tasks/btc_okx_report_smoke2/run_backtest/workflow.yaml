@@ -1,0 +1,21 @@
+provider: local_single_asset
+experiment_name: quant_toolkit_btc_okx_report_smoke2
+dataset:
+  instrument: BTC-USDT-SWAP
+  row_count: 2904
+  bar_frequency: 1h
+  start_time: '2024-01-01 00:00:00'
+  end_time: '2024-04-30 23:00:00'
+proposal:
+  factor_id: btc_okx_report_smoke2_btc_regime_floor_72h
+  hypothesis: 在上涨策略里，只有中期均线结构保持抬升时才应该维持较高基础暴露。
+  qlib_expression: Mean($close, 72) / Mean($close, 168)
+  required_features:
+  - $close
+  expected_direction: positive
+  rebalance_frequency: 1h
+  strategy_type: dynamic_exposure_overlay
+  notes: 模板候选：用 72h/168h 均线比值刻画牛市底座，适合作为 beta_base 或 regime filter。
+  role: beta_base
+  signal_postprocess: null
+source_template: configs\qlib\poc_workflow.yaml

@@ -1,0 +1,26 @@
+{
+  "run_id": "smoke_validate",
+  "task_records": [
+    {
+      "entry_id": "validate_market_data:5ad9461c5a0f",
+      "task_type": "validate_market_data",
+      "command": "validate-market-data",
+      "inputs": {
+        "dataset_id": "sample"
+      },
+      "status": "completed",
+      "summary": "Market data validation status: passed",
+      "artifact_paths": [
+        "C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.runtime\\experiments\\tasks\\smoke_validate\\validate_market_data\\validation_result.json"
+      ],
+      "payload": {
+        "dataset_id": "sample",
+        "schema_version": "market_data_v2",
+        "status": "passed",
+        "failed_checks": [],
+        "repair_hint": "data checks passed"
+      },
+      "updated_at": "2026-03-18T09:51:09.207588+00:00"
+    }
+  ]
+}

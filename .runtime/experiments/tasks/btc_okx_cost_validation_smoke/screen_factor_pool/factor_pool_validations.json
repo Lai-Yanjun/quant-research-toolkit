@@ -1,0 +1,682 @@
+{
+  "btc_okx_cost_validation_smoke_btc_regime_floor_72h": {
+    "factor_id": "btc_okx_cost_validation_smoke_btc_regime_floor_72h",
+    "dataset_id": "okx_btc_usdt_swap_1h_funding_q1_2024",
+    "instrument": "BTC-USDT-SWAP",
+    "horizons": [
+      1,
+      3,
+      5,
+      10
+    ],
+    "screening_scope": "regime",
+    "regime_name": "manual_bull_windows",
+    "regime_windows": [
+      {
+        "start": "2024-01-01",
+        "end": "2024-04-30"
+      },
+      {
+        "start": "2024-09-01",
+        "end": "2024-12-31"
+      },
+      {
+        "start": "2025-04-01",
+        "end": "2025-10-31"
+      }
+    ],
+    "ic_by_horizon": {
+      "1": 0.01990397886669982,
+      "3": 0.04177260179691114,
+      "5": 0.04941456901436244,
+      "10": 0.04684895871755206
+    },
+    "icir_by_horizon": {
+      "1": -0.548991018546924,
+      "3": -0.5039569352003271,
+      "5": -0.4621309303638008,
+      "10": -0.4103279128157884
+    },
+    "top_quantile_return_by_horizon": {
+      "1": 0.0002372254371180698,
+      "3": 0.0007450104634445035,
+      "5": 0.0015228034857684364,
+      "10": 0.0038852495258095403
+    },
+    "bottom_quantile_return_by_horizon": {
+      "1": -1.7433055116701727e-05,
+      "3": -2.4304979862995454e-05,
+      "5": -3.815211854900154e-05,
+      "10": -0.0004678787043696291
+    },
+    "quantile_spread_by_horizon": {
+      "1": 0.00025465849223477155,
+      "3": 0.000769315443307499,
+      "5": 0.001560955604317438,
+      "10": 0.0043531282301791695
+    },
+    "full_sample_ic_by_horizon": {
+      "1": 0.01990397886669982,
+      "3": 0.04177260179691114,
+      "5": 0.04941456901436244,
+      "10": 0.04684895871755206
+    },
+    "full_sample_icir_by_horizon": {
+      "1": -0.548991018546924,
+      "3": -0.5039569352003271,
+      "5": -0.4621309303638008,
+      "10": -0.4103279128157884
+    },
+    "full_sample_quantile_spread_by_horizon": {
+      "1": 0.00025465849223477155,
+      "3": 0.000769315443307499,
+      "5": 0.001560955604317438,
+      "10": 0.0043531282301791695
+    },
+    "sample_count": 2076,
+    "regime_sample_count": 2160,
+    "regime_sample_ratio": 1.0,
+    "signal_flip_rate": 0.000462962962962963,
+    "stress_windows": [
+      {
+        "name": "covid_312",
+        "start": "2020-02-15",
+        "end": "2020-04-15",
+        "sample_count": 0,
+        "factor_ic_by_horizon": {},
+        "strategy_return": 0.0,
+        "benchmark_return": 0.0,
+        "strategy_max_drawdown": 0.0,
+        "benchmark_max_drawdown": 0.0
+      },
+      {
+        "name": "may_2021_crash",
+        "start": "2021-04-15",
+        "end": "2021-07-31",
+        "sample_count": 0,
+        "factor_ic_by_horizon": {},
+        "strategy_return": 0.0,
+        "benchmark_return": 0.0,
+        "strategy_max_drawdown": 0.0,
+        "benchmark_max_drawdown": 0.0
+      },
+      {
+        "name": "ftx_collapse",
+        "start": "2022-11-01",
+        "end": "2022-12-15",
+        "sample_count": 0,
+        "factor_ic_by_horizon": {},
+        "strategy_return": 0.0,
+        "benchmark_return": 0.0,
+        "strategy_max_drawdown": 0.0,
+        "benchmark_max_drawdown": 0.0
+      },
+      {
+        "name": "etf_pullback_2024",
+        "start": "2024-03-01",
+        "end": "2024-08-31",
+        "sample_count": 1464,
+        "factor_ic_by_horizon": {
+          "1": 0.02015618663213352,
+          "3": 0.034774715855886276,
+          "5": 0.03863729121380418,
+          "10": 0.02719174042086757
+        },
+        "strategy_return": -0.023670011851659845,
+        "benchmark_return": -0.01418019191749853,
+        "strategy_max_drawdown": -0.10828785875100189,
+        "benchmark_max_drawdown": -0.19418302873836368
+      }
+    ],
+    "verdict": "weak_pass",
+    "reject_reasons": [
+      "LOW_PRIMARY_ICIR"
+    ],
+    "score": 0.39356574838447844
+  },
+  "btc_okx_cost_validation_smoke_btc_trend_efficiency_24h": {
+    "factor_id": "btc_okx_cost_validation_smoke_btc_trend_efficiency_24h",
+    "dataset_id": "okx_btc_usdt_swap_1h_funding_q1_2024",
+    "instrument": "BTC-USDT-SWAP",
+    "horizons": [
+      1,
+      3,
+      5,
+      10
+    ],
+    "screening_scope": "regime",
+    "regime_name": "manual_bull_windows",
+    "regime_windows": [
+      {
+        "start": "2024-01-01",
+        "end": "2024-04-30"
+      },
+      {
+        "start": "2024-09-01",
+        "end": "2024-12-31"
+      },
+      {
+        "start": "2025-04-01",
+        "end": "2025-10-31"
+      }
+    ],
+    "ic_by_horizon": {
+      "1": -0.05021220270160194,
+      "3": -0.051561089287509874,
+      "5": -0.06411433278144296,
+      "10": -0.10115069918146877
+    },
+    "icir_by_horizon": {
+      "1": -1.263505083427513,
+      "3": -1.133924917867882,
+      "5": -1.135764661366594,
+      "10": -1.2666059084085217
+    },
+    "top_quantile_return_by_horizon": {
+      "1": 6.953946408481111e-05,
+      "3": 0.0005508144654090238,
+      "5": 0.0008554286242684867,
+      "10": 0.0024119106686857814
+    },
+    "bottom_quantile_return_by_horizon": {
+      "1": 0.00022574307544148518,
+      "3": 0.0010333932820058497,
+      "5": 0.001567917741497956,
+      "10": 0.003951295102485429
+    },
+    "quantile_spread_by_horizon": {
+      "1": -0.00015620361135667407,
+      "3": -0.00048257881659682597,
+      "5": -0.0007124891172294693,
+      "10": -0.0015393844337996472
+    },
+    "full_sample_ic_by_horizon": {
+      "1": -0.05021220270160194,
+      "3": -0.051561089287509874,
+      "5": -0.06411433278144296,
+      "10": -0.10115069918146877
+    },
+    "full_sample_icir_by_horizon": {
+      "1": -1.263505083427513,
+      "3": -1.133924917867882,
+      "5": -1.135764661366594,
+      "10": -1.2666059084085217
+    },
+    "full_sample_quantile_spread_by_horizon": {
+      "1": -0.00015620361135667407,
+      "3": -0.00048257881659682597,
+      "5": -0.0007124891172294693,
+      "10": -0.0015393844337996472
+    },
+    "sample_count": 2135,
+    "regime_sample_count": 2160,
+    "regime_sample_ratio": 1.0,
+    "signal_flip_rate": 0.09074074074074075,
+    "stress_windows": [
+      {
+        "name": "covid_312",
+        "start": "2020-02-15",
+        "end": "2020-04-15",
+        "sample_count": 0,
+        "factor_ic_by_horizon": {},
+        "strategy_return": 0.0,
+        "benchmark_return": 0.0,
+        "strategy_max_drawdown": 0.0,
+        "benchmark_max_drawdown": 0.0
+      },
+      {
+        "name": "may_2021_crash",
+        "start": "2021-04-15",
+        "end": "2021-07-31",
+        "sample_count": 0,
+        "factor_ic_by_horizon": {},
+        "strategy_return": 0.0,
+        "benchmark_return": 0.0,
+        "strategy_max_drawdown": 0.0,
+        "benchmark_max_drawdown": 0.0
+      },
+      {
+        "name": "ftx_collapse",
+        "start": "2022-11-01",
+        "end": "2022-12-15",
+        "sample_count": 0,
+        "factor_ic_by_horizon": {},
+        "strategy_return": 0.0,
+        "benchmark_return": 0.0,
+        "strategy_max_drawdown": 0.0,
+        "benchmark_max_drawdown": 0.0
+      },
+      {
+        "name": "etf_pullback_2024",
+        "start": "2024-03-01",
+        "end": "2024-08-31",
+        "sample_count": 1464,
+        "factor_ic_by_horizon": {
+          "1": -0.053909166342168524,
+          "3": -0.07293782027792216,
+          "5": -0.1084607240599074,
+          "10": -0.14959859651145938
+        },
+        "strategy_return": -0.09263039178164356,
+        "benchmark_return": -0.01418019191749853,
+        "strategy_max_drawdown": -0.16533883987127795,
+        "benchmark_max_drawdown": -0.19418302873836368
+      }
+    ],
+    "verdict": "reject",
+    "reject_reasons": [
+      "LOW_PRIMARY_IC",
+      "LOW_PRIMARY_ICIR"
+    ],
+    "score": -18.712111755079118
+  },
+  "btc_okx_cost_validation_smoke_btc_pullback_reentry_48h": {
+    "factor_id": "btc_okx_cost_validation_smoke_btc_pullback_reentry_48h",
+    "dataset_id": "okx_btc_usdt_swap_1h_funding_q1_2024",
+    "instrument": "BTC-USDT-SWAP",
+    "horizons": [
+      1,
+      3,
+      5,
+      10
+    ],
+    "screening_scope": "regime",
+    "regime_name": "manual_bull_windows",
+    "regime_windows": [
+      {
+        "start": "2024-01-01",
+        "end": "2024-04-30"
+      },
+      {
+        "start": "2024-09-01",
+        "end": "2024-12-31"
+      },
+      {
+        "start": "2025-04-01",
+        "end": "2025-10-31"
+      }
+    ],
+    "ic_by_horizon": {
+      "1": 0.04578115608245894,
+      "3": 0.02120255804573543,
+      "5": 0.009508120766634523,
+      "10": 0.02390311964115218
+    },
+    "icir_by_horizon": {
+      "1": 0.8907554557282062,
+      "3": 0.6246538523340889,
+      "5": 0.5658618016538747,
+      "10": 0.6270787263036375
+    },
+    "top_quantile_return_by_horizon": {
+      "1": 0.00014144298151530613,
+      "3": 0.0006255782684305696,
+      "5": 0.0016526305046217664,
+      "10": 0.002994541499597924
+    },
+    "bottom_quantile_return_by_horizon": {
+      "1": 0.00033606338608177874,
+      "3": 0.0009891354466033033,
+      "5": 0.0016084710965732,
+      "10": 0.0031232523800542996
+    },
+    "quantile_spread_by_horizon": {
+      "1": -0.0001946204045664726,
+      "3": -0.00036355717817273376,
+      "5": 4.41594080485665e-05,
+      "10": -0.00012871088045637554
+    },
+    "full_sample_ic_by_horizon": {
+      "1": 0.04578115608245894,
+      "3": 0.02120255804573543,
+      "5": 0.009508120766634523,
+      "10": 0.02390311964115218
+    },
+    "full_sample_icir_by_horizon": {
+      "1": 0.8907554557282062,
+      "3": 0.6246538523340889,
+      "5": 0.5658618016538747,
+      "10": 0.6270787263036375
+    },
+    "full_sample_quantile_spread_by_horizon": {
+      "1": -0.0001946204045664726,
+      "3": -0.00036355717817273376,
+      "5": 4.41594080485665e-05,
+      "10": -0.00012871088045637554
+    },
+    "sample_count": 2135,
+    "regime_sample_count": 2160,
+    "regime_sample_ratio": 1.0,
+    "signal_flip_rate": 0.000462962962962963,
+    "stress_windows": [
+      {
+        "name": "covid_312",
+        "start": "2020-02-15",
+        "end": "2020-04-15",
+        "sample_count": 0,
+        "factor_ic_by_horizon": {},
+        "strategy_return": 0.0,
+        "benchmark_return": 0.0,
+        "strategy_max_drawdown": 0.0,
+        "benchmark_max_drawdown": 0.0
+      },
+      {
+        "name": "may_2021_crash",
+        "start": "2021-04-15",
+        "end": "2021-07-31",
+        "sample_count": 0,
+        "factor_ic_by_horizon": {},
+        "strategy_return": 0.0,
+        "benchmark_return": 0.0,
+        "strategy_max_drawdown": 0.0,
+        "benchmark_max_drawdown": 0.0
+      },
+      {
+        "name": "ftx_collapse",
+        "start": "2022-11-01",
+        "end": "2022-12-15",
+        "sample_count": 0,
+        "factor_ic_by_horizon": {},
+        "strategy_return": 0.0,
+        "benchmark_return": 0.0,
+        "strategy_max_drawdown": 0.0,
+        "benchmark_max_drawdown": 0.0
+      },
+      {
+        "name": "etf_pullback_2024",
+        "start": "2024-03-01",
+        "end": "2024-08-31",
+        "sample_count": 1464,
+        "factor_ic_by_horizon": {
+          "1": 0.03616035410656464,
+          "3": 0.012143714771184198,
+          "5": 0.017443108609990703,
+          "10": 0.04114573896593857
+        },
+        "strategy_return": -0.14203479577779432,
+        "benchmark_return": -0.01418019191749853,
+        "strategy_max_drawdown": -0.19422790860701944,
+        "benchmark_max_drawdown": -0.19418302873836368
+      }
+    ],
+    "verdict": "reject",
+    "reject_reasons": [
+      "LOW_PRIMARY_IC",
+      "STRESS_FAIL"
+    ],
+    "score": 6.607008433974998
+  },
+  "btc_okx_cost_validation_smoke_btc_overheat_deviation_8h": {
+    "factor_id": "btc_okx_cost_validation_smoke_btc_overheat_deviation_8h",
+    "dataset_id": "okx_btc_usdt_swap_1h_funding_q1_2024",
+    "instrument": "BTC-USDT-SWAP",
+    "horizons": [
+      1,
+      3,
+      5,
+      10
+    ],
+    "screening_scope": "regime",
+    "regime_name": "manual_bull_windows",
+    "regime_windows": [
+      {
+        "start": "2024-01-01",
+        "end": "2024-04-30"
+      },
+      {
+        "start": "2024-09-01",
+        "end": "2024-12-31"
+      },
+      {
+        "start": "2025-04-01",
+        "end": "2025-10-31"
+      }
+    ],
+    "ic_by_horizon": {
+      "1": 0.058981945149044625,
+      "3": 0.022451853183544444,
+      "5": 0.0015023880570125374,
+      "10": 0.004652507736307125
+    },
+    "icir_by_horizon": {
+      "1": 1.264682939848406,
+      "3": 0.7459286756204238,
+      "5": 0.5450139224893326,
+      "10": 0.612223636878613
+    },
+    "top_quantile_return_by_horizon": {
+      "1": 0.00015516592681709076,
+      "3": -0.00014401546758223692,
+      "5": 0.00034475275803239714,
+      "10": 0.0017230172961309562
+    },
+    "bottom_quantile_return_by_horizon": {
+      "1": 0.00011168230086030473,
+      "3": 0.0005082516010444393,
+      "5": 0.0007381090959118482,
+      "10": 0.0020131634038389923
+    },
+    "quantile_spread_by_horizon": {
+      "1": 4.348362595678603e-05,
+      "3": -0.0006522670686266762,
+      "5": -0.000393356337879451,
+      "10": -0.0002901461077080361
+    },
+    "full_sample_ic_by_horizon": {
+      "1": 0.058981945149044625,
+      "3": 0.022451853183544444,
+      "5": 0.0015023880570125374,
+      "10": 0.004652507736307125
+    },
+    "full_sample_icir_by_horizon": {
+      "1": 1.264682939848406,
+      "3": 0.7459286756204238,
+      "5": 0.5450139224893326,
+      "10": 0.612223636878613
+    },
+    "full_sample_quantile_spread_by_horizon": {
+      "1": 4.348362595678603e-05,
+      "3": -0.0006522670686266762,
+      "5": -0.000393356337879451,
+      "10": -0.0002901461077080361
+    },
+    "sample_count": 2153,
+    "regime_sample_count": 2160,
+    "regime_sample_ratio": 1.0,
+    "signal_flip_rate": 0.20601851851851852,
+    "stress_windows": [
+      {
+        "name": "covid_312",
+        "start": "2020-02-15",
+        "end": "2020-04-15",
+        "sample_count": 0,
+        "factor_ic_by_horizon": {},
+        "strategy_return": 0.0,
+        "benchmark_return": 0.0,
+        "strategy_max_drawdown": 0.0,
+        "benchmark_max_drawdown": 0.0
+      },
+      {
+        "name": "may_2021_crash",
+        "start": "2021-04-15",
+        "end": "2021-07-31",
+        "sample_count": 0,
+        "factor_ic_by_horizon": {},
+        "strategy_return": 0.0,
+        "benchmark_return": 0.0,
+        "strategy_max_drawdown": 0.0,
+        "benchmark_max_drawdown": 0.0
+      },
+      {
+        "name": "ftx_collapse",
+        "start": "2022-11-01",
+        "end": "2022-12-15",
+        "sample_count": 0,
+        "factor_ic_by_horizon": {},
+        "strategy_return": 0.0,
+        "benchmark_return": 0.0,
+        "strategy_max_drawdown": 0.0,
+        "benchmark_max_drawdown": 0.0
+      },
+      {
+        "name": "etf_pullback_2024",
+        "start": "2024-03-01",
+        "end": "2024-08-31",
+        "sample_count": 1464,
+        "factor_ic_by_horizon": {
+          "1": 0.04792467217000608,
+          "3": 0.003775158794819766,
+          "5": -0.0036251331613243133,
+          "10": 0.004232118082090931
+        },
+        "strategy_return": -0.14595125603401404,
+        "benchmark_return": -0.01418019191749853,
+        "strategy_max_drawdown": -0.21129143031778275,
+        "benchmark_max_drawdown": -0.19418302873836368
+      }
+    ],
+    "verdict": "reject",
+    "reject_reasons": [
+      "LOW_PRIMARY_IC",
+      "STRESS_FAIL"
+    ],
+    "score": 3.520525028515422
+  },
+  "btc_okx_cost_validation_smoke_btc_vol_brake_6h24h": {
+    "factor_id": "btc_okx_cost_validation_smoke_btc_vol_brake_6h24h",
+    "dataset_id": "okx_btc_usdt_swap_1h_funding_q1_2024",
+    "instrument": "BTC-USDT-SWAP",
+    "horizons": [
+      1,
+      3,
+      5,
+      10
+    ],
+    "screening_scope": "regime",
+    "regime_name": "manual_bull_windows",
+    "regime_windows": [
+      {
+        "start": "2024-01-01",
+        "end": "2024-04-30"
+      },
+      {
+        "start": "2024-09-01",
+        "end": "2024-12-31"
+      },
+      {
+        "start": "2025-04-01",
+        "end": "2025-10-31"
+      }
+    ],
+    "ic_by_horizon": {
+      "1": -0.04397733583271412,
+      "3": -0.09391673176329267,
+      "5": -0.1168962389113018,
+      "10": -0.14979174919459046
+    },
+    "icir_by_horizon": {
+      "1": -0.4938655104017966,
+      "3": -0.6795715840508456,
+      "5": -0.6476338412308338,
+      "10": -0.6481455075030937
+    },
+    "top_quantile_return_by_horizon": {
+      "1": -0.0002744572401358016,
+      "3": -0.0004987379857386955,
+      "5": -0.0004149147724309708,
+      "10": -0.0016779791187591488
+    },
+    "bottom_quantile_return_by_horizon": {
+      "1": 0.00045846587902635065,
+      "3": 0.002252832189271445,
+      "5": 0.004203888961094411,
+      "10": 0.00596262263522492
+    },
+    "quantile_spread_by_horizon": {
+      "1": -0.0007329231191621523,
+      "3": -0.0027515701750101406,
+      "5": -0.004618803733525381,
+      "10": -0.007640601753984069
+    },
+    "full_sample_ic_by_horizon": {
+      "1": -0.04397733583271412,
+      "3": -0.09391673176329267,
+      "5": -0.1168962389113018,
+      "10": -0.14979174919459046
+    },
+    "full_sample_icir_by_horizon": {
+      "1": -0.4938655104017966,
+      "3": -0.6795715840508456,
+      "5": -0.6476338412308338,
+      "10": -0.6481455075030937
+    },
+    "full_sample_quantile_spread_by_horizon": {
+      "1": -0.0007329231191621523,
+      "3": -0.0027515701750101406,
+      "5": -0.004618803733525381,
+      "10": -0.007640601753984069
+    },
+    "sample_count": 2145,
+    "regime_sample_count": 2160,
+    "regime_sample_ratio": 1.0,
+    "signal_flip_rate": 0.000462962962962963,
+    "stress_windows": [
+      {
+        "name": "covid_312",
+        "start": "2020-02-15",
+        "end": "2020-04-15",
+        "sample_count": 0,
+        "factor_ic_by_horizon": {},
+        "strategy_return": 0.0,
+        "benchmark_return": 0.0,
+        "strategy_max_drawdown": 0.0,
+        "benchmark_max_drawdown": 0.0
+      },
+      {
+        "name": "may_2021_crash",
+        "start": "2021-04-15",
+        "end": "2021-07-31",
+        "sample_count": 0,
+        "factor_ic_by_horizon": {},
+        "strategy_return": 0.0,
+        "benchmark_return": 0.0,
+        "strategy_max_drawdown": 0.0,
+        "benchmark_max_drawdown": 0.0
+      },
+      {
+        "name": "ftx_collapse",
+        "start": "2022-11-01",
+        "end": "2022-12-15",
+        "sample_count": 0,
+        "factor_ic_by_horizon": {},
+        "strategy_return": 0.0,
+        "benchmark_return": 0.0,
+        "strategy_max_drawdown": 0.0,
+        "benchmark_max_drawdown": 0.0
+      },
+      {
+        "name": "etf_pullback_2024",
+        "start": "2024-03-01",
+        "end": "2024-08-31",
+        "sample_count": 1464,
+        "factor_ic_by_horizon": {
+          "1": -0.036516645486593405,
+          "3": -0.0636081356849975,
+          "5": -0.06970394843732329,
+          "10": -0.08295384255874108
+        },
+        "strategy_return": -0.13117817448043634,
+        "benchmark_return": -0.01418019191749853,
+        "strategy_max_drawdown": -0.2117384113463775,
+        "benchmark_max_drawdown": -0.19418302873836368
+      }
+    ],
+    "verdict": "reject",
+    "reject_reasons": [
+      "LOW_PRIMARY_IC",
+      "LOW_PRIMARY_ICIR",
+      "STRESS_FAIL"
+    ],
+    "score": -18.401532119744417
+  }
+}

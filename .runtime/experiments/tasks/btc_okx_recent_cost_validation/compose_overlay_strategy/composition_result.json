@@ -1,0 +1,17 @@
+{
+  "dataset_id": "okx_btc_usdt_swap_1h_recent_window",
+  "instrument": "BTC-USDT-SWAP",
+  "combo_name": null,
+  "combo_config": {},
+  "selected_factors": [],
+  "selected_roles": {},
+  "weights": {},
+  "exposure_path": null,
+  "strategy_returns_path": null,
+  "benchmark_returns_path": null,
+  "metrics": {},
+  "regime_metrics": {},
+  "benchmark_metrics": {},
+  "orthogonality_matrix": {},
+  "summary": "No factors available for composition."
+}

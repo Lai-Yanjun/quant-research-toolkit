@@ -1,0 +1,71 @@
+{
+  "factor_id": "btc_okx_recent_cost_validation_btc_regime_floor_72h",
+  "dataset_id": "okx_btc_usdt_swap_1h_recent_window",
+  "instrument": "BTC-USDT-SWAP",
+  "stress_windows": [
+    {
+      "name": "covid_312",
+      "start": "2020-02-15",
+      "end": "2020-04-15",
+      "sample_count": 1464,
+      "factor_ic_by_horizon": {
+        "1": -0.011513596423530864,
+        "3": -0.01608935368510301,
+        "5": -0.033087753667566486,
+        "10": -0.03473752032992392
+      },
+      "strategy_return": -0.04963853800854401,
+      "benchmark_return": -0.3649402236418653,
+      "strategy_max_drawdown": -0.24522767115151334,
+      "benchmark_max_drawdown": -0.6094608391268417
+    },
+    {
+      "name": "may_2021_crash",
+      "start": "2021-04-15",
+      "end": "2021-07-31",
+      "sample_count": 2592,
+      "factor_ic_by_horizon": {
+        "1": 0.00026416875606377735,
+        "3": -0.008739178779170827,
+        "5": -0.01067265574209327,
+        "10": -0.007832685053160643
+      },
+      "strategy_return": -0.3114802356435489,
+      "benchmark_return": -0.33448271462383494,
+      "strategy_max_drawdown": -0.4344127483567991,
+      "benchmark_max_drawdown": -0.5388298694213998
+    },
+    {
+      "name": "ftx_collapse",
+      "start": "2022-11-01",
+      "end": "2022-12-15",
+      "sample_count": 1080,
+      "factor_ic_by_horizon": {
+        "1": -0.006625417054320267,
+        "3": -0.03292123470607031,
+        "5": -0.07885248585723305,
+        "10": -0.10388624820376557
+      },
+      "strategy_return": -0.11866710862515517,
+      "benchmark_return": -0.14791403905005096,
+      "strategy_max_drawdown": -0.13530199072386728,
+      "benchmark_max_drawdown": -0.2703225686122751
+    },
+    {
+      "name": "etf_pullback_2024",
+      "start": "2024-03-01",
+      "end": "2024-08-31",
+      "sample_count": 4416,
+      "factor_ic_by_horizon": {
+        "1": 4.599433206439441e-05,
+        "3": 0.0005983023156068799,
+        "5": -0.01205556720980698,
+        "10": -0.029851936637863466
+      },
+      "strategy_return": 0.014670284265325018,
+      "benchmark_return": -0.042524330831066104,
+      "strategy_max_drawdown": -0.16746975842248746,
+      "benchmark_max_drawdown": -0.3231197771587698
+    }
+  ]
+}

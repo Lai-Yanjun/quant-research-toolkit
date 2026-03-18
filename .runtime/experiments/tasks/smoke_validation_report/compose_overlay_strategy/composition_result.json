@@ -1,0 +1,53 @@
+{
+  "dataset_id": "sample",
+  "instrument": "ASSET01",
+  "combo_name": null,
+  "combo_config": {},
+  "selected_factors": [
+    "smoke_validation_report_btc_pullback_reentry_48h",
+    "smoke_validation_report_btc_vol_brake_6h24h"
+  ],
+  "selected_roles": {
+    "smoke_validation_report_btc_pullback_reentry_48h": "alpha_reentry",
+    "smoke_validation_report_btc_vol_brake_6h24h": "vol_brake"
+  },
+  "weights": {
+    "smoke_validation_report_btc_pullback_reentry_48h": 0.5714285714285715,
+    "smoke_validation_report_btc_vol_brake_6h24h": 0.4285714285714286
+  },
+  "exposure_path": "C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.runtime\\experiments\\tasks\\smoke_validation_report\\compose_overlay_strategy\\combined_exposure.csv",
+  "strategy_returns_path": "C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.runtime\\experiments\\tasks\\smoke_validation_report\\compose_overlay_strategy\\strategy_returns.csv",
+  "benchmark_returns_path": "C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.runtime\\experiments\\tasks\\smoke_validation_report\\compose_overlay_strategy\\benchmark_returns.csv",
+  "metrics": {
+    "cagr": -0.11088510392867479,
+    "sharpe": -1.2892696204778784,
+    "sortino": -1.7201540351678206,
+    "calmar": -1.0464913989838158,
+    "max_drawdown": -0.10595892525858175,
+    "volatility": 0.08813973395412747,
+    "avg_exposure": 0.47834092089887104,
+    "avg_turnover_per_bar": 0.04840957849834118,
+    "avg_turnover_per_day": 1.1618298839601884,
+    "upside_capture": 0.5086098344887414
+  },
+  "regime_metrics": {},
+  "benchmark_metrics": {
+    "cagr": -0.267649610577652,
+    "sharpe": -1.7808674326060818,
+    "sortino": -2.3111500675028074,
+    "calmar": -1.1428479463866765,
+    "max_drawdown": -0.2341952938042855,
+    "volatility": 0.16700673860775425
+  },
+  "orthogonality_matrix": {
+    "smoke_validation_report_btc_pullback_reentry_48h": {
+      "smoke_validation_report_btc_pullback_reentry_48h": 1.0,
+      "smoke_validation_report_btc_vol_brake_6h24h": -0.28318151594754354
+    },
+    "smoke_validation_report_btc_vol_brake_6h24h": {
+      "smoke_validation_report_btc_pullback_reentry_48h": -0.28318151594754354,
+      "smoke_validation_report_btc_vol_brake_6h24h": 1.0
+    }
+  },
+  "summary": "Overlay strategy generated using 2 modules; CAGR=-11.09%, MaxDD=-10.60%."
+}

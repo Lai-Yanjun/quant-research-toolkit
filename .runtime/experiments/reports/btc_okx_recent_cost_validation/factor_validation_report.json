@@ -1,0 +1,18 @@
+{
+  "highlights": [
+    "Primary factor verdict: reject.",
+    "Evaluated 5 factors, whitelisted 0, selected 0 for composition.",
+    "Stress-tested `btc_okx_recent_cost_validation_btc_regime_floor_72h` across 4 windows; relative underperformance windows: 0.",
+    "No factors available for composition."
+  ],
+  "key_metrics": {
+    "factor_id": "btc_okx_recent_cost_validation_btc_regime_floor_72h",
+    "verdict": "reject",
+    "screening_scope": "regime",
+    "whitelist_count": 0,
+    "selected_count": 0,
+    "combo_cagr": null,
+    "combo_max_drawdown": null
+  },
+  "selected_factors": []
+}

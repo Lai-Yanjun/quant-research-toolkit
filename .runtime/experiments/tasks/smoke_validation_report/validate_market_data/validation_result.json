@@ -1,0 +1,7 @@
+{
+  "dataset_id": "sample",
+  "schema_version": "market_data_v2",
+  "status": "passed",
+  "failed_checks": [],
+  "repair_hint": "data checks passed"
+}

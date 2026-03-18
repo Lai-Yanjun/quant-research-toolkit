@@ -1,0 +1,23 @@
+{
+  "factor_id": "btc_okx_cost_report_smoke_btc_regime_floor_72h",
+  "report_provider": "fallback",
+  "report_path": null,
+  "metrics": {
+    "cagr": 1.7446386240888003,
+    "sharpe": 3.1987575294040806,
+    "sortino": 5.30950253975678,
+    "calmar": 16.111119420141645,
+    "max_drawdown": -0.10828785875100055,
+    "volatility": 0.3327694604108971
+  },
+  "benchmark_metrics": {
+    "cagr": 3.257893891226746,
+    "sharpe": 2.810810832316562,
+    "sortino": 4.456824210777613,
+    "calmar": 16.77743885443595,
+    "max_drawdown": -0.19418302873834403,
+    "volatility": 0.573867964637526
+  },
+  "summary": "Strategy evaluation for `btc_okx_cost_report_smoke_btc_regime_floor_72h` used provider=fallback; CAGR=174.46%, Sharpe=3.20, MaxDD=-10.83%.",
+  "provider_message": "intraday returns use native fallback metrics; quantstats tearsheet is skipped"
+}

@@ -1,0 +1,14 @@
+artifact_uri: file:C:\Users\11587\.codex\worktrees\073e\开发工作流0\mlruns/976201162190366920/dddb949450534fb4a3cc2915f24ba9b6/artifacts
+end_time: 1773830542954
+entry_point_name: ''
+experiment_id: '976201162190366920'
+lifecycle_stage: active
+run_id: dddb949450534fb4a3cc2915f24ba9b6
+run_name: mlflow_recorder
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1773830542145
+status: 4
+tags: []
+user_id: '11587'

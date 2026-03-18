@@ -1,0 +1,53 @@
+{
+  "dataset_id": "okx_btc_usdt_swap_1h_q1_2024",
+  "instrument": "BTC-USDT-SWAP",
+  "combo_name": null,
+  "combo_config": {},
+  "selected_factors": [
+    "btc_okx_validation_report_smoke_btc_pullback_reentry_48h",
+    "btc_okx_validation_report_smoke_btc_regime_floor_72h"
+  ],
+  "selected_roles": {
+    "btc_okx_validation_report_smoke_btc_regime_floor_72h": "beta_base",
+    "btc_okx_validation_report_smoke_btc_pullback_reentry_48h": "alpha_reentry"
+  },
+  "weights": {
+    "btc_okx_validation_report_smoke_btc_regime_floor_72h": 0.6,
+    "btc_okx_validation_report_smoke_btc_pullback_reentry_48h": 0.4
+  },
+  "exposure_path": "C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.runtime\\experiments\\tasks\\btc_okx_validation_report_smoke\\compose_overlay_strategy\\combined_exposure.csv",
+  "strategy_returns_path": "C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.runtime\\experiments\\tasks\\btc_okx_validation_report_smoke\\compose_overlay_strategy\\strategy_returns.csv",
+  "benchmark_returns_path": "C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.runtime\\experiments\\tasks\\btc_okx_validation_report_smoke\\compose_overlay_strategy\\benchmark_returns.csv",
+  "metrics": {
+    "cagr": 0.9087027037573709,
+    "sharpe": 2.2441339941230822,
+    "sortino": 3.55112307017659,
+    "calmar": 8.392663378105027,
+    "max_drawdown": -0.10827346014234474,
+    "volatility": 0.3092584270606464,
+    "avg_exposure": 0.4798207678739486,
+    "avg_turnover_per_bar": 0.020680426599933445,
+    "avg_turnover_per_day": 0.4963302383984027,
+    "upside_capture": 0.4897973611670942
+  },
+  "regime_metrics": {},
+  "benchmark_metrics": {
+    "cagr": 1.9366425788180264,
+    "sharpe": 2.186979712462327,
+    "sortino": 3.4605047054503517,
+    "calmar": 9.59560033276386,
+    "max_drawdown": -0.2018260985928545,
+    "volatility": 0.5656710295886341
+  },
+  "orthogonality_matrix": {
+    "btc_okx_validation_report_smoke_btc_regime_floor_72h": {
+      "btc_okx_validation_report_smoke_btc_regime_floor_72h": 1.0,
+      "btc_okx_validation_report_smoke_btc_pullback_reentry_48h": -0.04010073200595021
+    },
+    "btc_okx_validation_report_smoke_btc_pullback_reentry_48h": {
+      "btc_okx_validation_report_smoke_btc_regime_floor_72h": -0.04010073200595021,
+      "btc_okx_validation_report_smoke_btc_pullback_reentry_48h": 1.0
+    }
+  },
+  "summary": "Overlay strategy generated using 2 modules; CAGR=90.87%, MaxDD=-10.83%."
+}

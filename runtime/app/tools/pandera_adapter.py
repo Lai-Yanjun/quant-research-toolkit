@@ -30,7 +30,7 @@ class PanderaAdapter:
             task_type="validate_market_data",
             run_id=run_id,
             status="completed" if result.status == "passed" else "failed",
-            summary=f"数据校验状态：{result.status}",
+            summary=f"Market data validation status: {result.status}",
             artifact_paths=[str(output_path)],
             payload=result.model_dump(),
         )
@@ -49,6 +49,11 @@ class PanderaAdapter:
 
         numeric_columns = expected_columns & set(df.columns)
         for col in sorted(numeric_columns):
+            if not pd.api.types.is_numeric_dtype(df[col]):
+                failed_checks.append(
+                    FailedCheck(code="PD_INVALID_DTYPE", message=f"{col} column must be numeric")
+                )
+        for col in sorted({"funding_rate", "trade_fee_rate", "taker_fee_rate", "maker_fee_rate", "slippage_bps", "slippage_rate"} & set(df.columns)):
             if not pd.api.types.is_numeric_dtype(df[col]):
                 failed_checks.append(
                     FailedCheck(code="PD_INVALID_DTYPE", message=f"{col} column must be numeric")

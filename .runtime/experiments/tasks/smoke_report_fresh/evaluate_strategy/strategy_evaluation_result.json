@@ -1,0 +1,23 @@
+{
+  "factor_id": "smoke_report_fresh_btc_trend_efficiency_24h",
+  "report_provider": "quantstats",
+  "report_path": "C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.runtime\\experiments\\tasks\\smoke_report_fresh\\evaluate_strategy\\quantstats_report.html",
+  "metrics": {
+    "cagr": -0.12572456291038492,
+    "sharpe": -1.2898005786168327,
+    "sortino": -1.7145064442441609,
+    "calmar": -1.0876183285499397,
+    "max_drawdown": -0.11559621570372614,
+    "volatility": 0.10026512219285048
+  },
+  "benchmark_metrics": {
+    "cagr": -0.26764961057764636,
+    "sharpe": -1.780867432606084,
+    "sortino": -2.3111500675028105,
+    "calmar": -1.1428479463866708,
+    "max_drawdown": -0.23419529380428172,
+    "volatility": 0.16700673860775364
+  },
+  "summary": "Strategy evaluation for `smoke_report_fresh_btc_trend_efficiency_24h` used provider=quantstats; CAGR=-12.57%, Sharpe=-1.29, MaxDD=-11.56%.",
+  "provider_message": null
+}

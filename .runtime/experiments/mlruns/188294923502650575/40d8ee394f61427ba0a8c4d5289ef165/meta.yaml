@@ -1,0 +1,14 @@
+artifact_uri: file:///C:/Users/11587/.codex/worktrees/073e/%E5%BC%80%E5%8F%91%E5%B7%A5%E4%BD%9C%E6%B5%810/.runtime/experiments/mlruns/188294923502650575/40d8ee394f61427ba0a8c4d5289ef165/artifacts
+end_time: 1773828183934
+entry_point_name: ''
+experiment_id: '188294923502650575'
+lifecycle_stage: active
+run_id: 40d8ee394f61427ba0a8c4d5289ef165
+run_name: smoke_report_fresh:build_report
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1773828183852
+status: 3
+tags: []
+user_id: '11587'

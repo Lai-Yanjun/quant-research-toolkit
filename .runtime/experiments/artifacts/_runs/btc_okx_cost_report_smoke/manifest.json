@@ -1,0 +1,380 @@
+{
+  "run_id": "btc_okx_cost_report_smoke",
+  "task_records": [
+    {
+      "entry_id": "generate_factor_candidates:caad75cdf14e",
+      "task_type": "generate_factor_candidates",
+      "command": "generate-factor-candidates",
+      "inputs": {
+        "research_goal": "configs\\examples\\research_goal.btc_alpha_beta_overlay_1h.json"
+      },
+      "status": "completed",
+      "summary": "生成 5 个候选因子，模式：template_fallback",
+      "artifact_paths": [
+        "C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.runtime\\experiments\\tasks\\btc_okx_cost_report_smoke\\generate_factor_candidates\\factor_candidates.json"
+      ],
+      "payload": {
+        "generation_mode": "template_fallback",
+        "proposal_count": 5,
+        "roles": [
+          "beta_base",
+          "alpha_trend",
+          "alpha_reentry",
+          "alpha_overheat",
+          "vol_brake"
+        ]
+      },
+      "updated_at": "2026-03-18T15:01:59.532212+00:00"
+    },
+    {
+      "entry_id": "validate_market_data:9abbbf8c7d27",
+      "task_type": "validate_market_data",
+      "command": "validate-market-data",
+      "inputs": {
+        "dataset_id": "okx_btc_usdt_swap_1h_funding_q1_2024"
+      },
+      "status": "completed",
+      "summary": "Market data validation status: passed",
+      "artifact_paths": [
+        "C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.runtime\\experiments\\tasks\\btc_okx_cost_report_smoke\\validate_market_data\\validation_result.json"
+      ],
+      "payload": {
+        "dataset_id": "okx_btc_usdt_swap_1h_funding_q1_2024",
+        "schema_version": "market_data_v2",
+        "status": "passed",
+        "failed_checks": [],
+        "repair_hint": "data checks passed"
+      },
+      "updated_at": "2026-03-18T15:01:59.662179+00:00"
+    },
+    {
+      "entry_id": "run_backtest:7cde9508f7a4",
+      "task_type": "run_backtest",
+      "command": "run-backtest",
+      "inputs": {
+        "factor_id": "btc_okx_cost_report_smoke_btc_regime_floor_72h",
+        "dataset_id": "okx_btc_usdt_swap_1h_funding_q1_2024",
+        "workflow_template": "configs\\qlib\\poc_workflow.yaml"
+      },
+      "status": "completed",
+      "summary": "Backtest for `btc_okx_cost_report_smoke_btc_regime_floor_72h` completed with resolved provider `local`.",
+      "artifact_paths": [
+        "C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.runtime\\experiments\\tasks\\btc_okx_cost_report_smoke\\run_backtest\\backtest_result.json",
+        "C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.runtime\\experiments\\tasks\\btc_okx_cost_report_smoke\\run_backtest\\workflow.yaml",
+        "C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.runtime\\experiments\\tasks\\btc_okx_cost_report_smoke\\run_backtest\\factor_values.csv",
+        "C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.runtime\\experiments\\tasks\\btc_okx_cost_report_smoke\\run_backtest\\strategy_returns.csv",
+        "C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.runtime\\experiments\\tasks\\btc_okx_cost_report_smoke\\run_backtest\\benchmark_returns.csv"
+      ],
+      "payload": {
+        "factor_id": "btc_okx_cost_report_smoke_btc_regime_floor_72h",
+        "execution_mode": "local",
+        "metrics": {
+          "annual_return": 1.7446386240887484,
+          "baseline_annual_return": 3.257893891225873,
+          "max_drawdown": -0.10828785875100222,
+          "baseline_max_drawdown": -0.19418302873836568,
+          "sharpe": 3.1987575294040793,
+          "avg_exposure": 0.46511533085022905
+        },
+        "workflow_path": "C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.runtime\\experiments\\tasks\\btc_okx_cost_report_smoke\\run_backtest\\workflow.yaml",
+        "factor_values_path": "C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.runtime\\experiments\\tasks\\btc_okx_cost_report_smoke\\run_backtest\\factor_values.csv",
+        "strategy_returns_path": "C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.runtime\\experiments\\tasks\\btc_okx_cost_report_smoke\\run_backtest\\strategy_returns.csv",
+        "benchmark_returns_path": "C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.runtime\\experiments\\tasks\\btc_okx_cost_report_smoke\\run_backtest\\benchmark_returns.csv",
+        "requested_provider": "local_single_asset",
+        "resolved_provider": "local",
+        "provider_message": "Single-asset market data uses the local signal-driven backtest path. Qlib is not invoked for BTC/crypto intraday runs.",
+        "diagnostics": {
+          "provider_uri": "C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\data\\qlib",
+          "build_diagnostics": {
+            "expression_source": "qlib_expression",
+            "fallback_used": false
+          },
+          "cost_diagnostics": {
+            "avg_exposure": 0.46511533085022905,
+            "avg_turnover": 0.011516455464038611,
+            "total_turnover": 24.8755438023234,
+            "total_trading_cost": 0.014925326281394043,
+            "total_funding_cost": 0.0,
+            "fee_side": "taker",
+            "default_taker_fee_rate": 0.0005,
+            "default_maker_fee_rate": 0.0002,
+            "default_slippage_bps": 1.0
+          }
+        }
+      },
+      "updated_at": "2026-03-18T15:01:59.814119+00:00"
+    },
+    {
+      "entry_id": "validate_factor_on_market:5b730d5184ec",
+      "task_type": "validate_factor_on_market",
+      "command": "validate-factor-on-market",
+      "inputs": {
+        "factor_id": "btc_okx_cost_report_smoke_btc_regime_floor_72h",
+        "dataset_id": "okx_btc_usdt_swap_1h_funding_q1_2024"
+      },
+      "status": "completed",
+      "summary": "Factor `btc_okx_cost_report_smoke_btc_regime_floor_72h` validation verdict: weak_pass.",
+      "artifact_paths": [
+        "C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.runtime\\experiments\\tasks\\btc_okx_cost_report_smoke\\validate_factor_on_market\\btc_okx_cost_report_smoke_btc_regime_floor_72h.validation.json"
+      ],
+      "payload": {
+        "factor_id": "btc_okx_cost_report_smoke_btc_regime_floor_72h",
+        "dataset_id": "okx_btc_usdt_swap_1h_funding_q1_2024",
+        "instrument": "BTC-USDT-SWAP",
+        "horizons": [
+          1,
+          3,
+          5,
+          10
+        ],
+        "screening_scope": "regime",
+        "regime_name": "manual_bull_windows",
+        "regime_windows": [
+          {
+            "start": "2024-01-01",
+            "end": "2024-04-30"
+          },
+          {
+            "start": "2024-09-01",
+            "end": "2024-12-31"
+          },
+          {
+            "start": "2025-04-01",
+            "end": "2025-10-31"
+          }
+        ],
+        "ic_by_horizon": {
+          "1": 0.01990397886669982,
+          "3": 0.04177260179691114,
+          "5": 0.04941456901436244,
+          "10": 0.04684895871755206
+        },
+        "icir_by_horizon": {
+          "1": -0.548991018546924,
+          "3": -0.5039569352003271,
+          "5": -0.4621309303638008,
+          "10": -0.4103279128157884
+        },
+        "top_quantile_return_by_horizon": {
+          "1": 0.0002372254371180698,
+          "3": 0.0007450104634445035,
+          "5": 0.0015228034857684364,
+          "10": 0.0038852495258095403
+        },
+        "bottom_quantile_return_by_horizon": {
+          "1": -1.7433055116701727e-05,
+          "3": -2.4304979862995454e-05,
+          "5": -3.815211854900154e-05,
+          "10": -0.0004678787043696291
+        },
+        "quantile_spread_by_horizon": {
+          "1": 0.00025465849223477155,
+          "3": 0.000769315443307499,
+          "5": 0.001560955604317438,
+          "10": 0.0043531282301791695
+        },
+        "full_sample_ic_by_horizon": {
+          "1": 0.01990397886669982,
+          "3": 0.04177260179691114,
+          "5": 0.04941456901436244,
+          "10": 0.04684895871755206
+        },
+        "full_sample_icir_by_horizon": {
+          "1": -0.548991018546924,
+          "3": -0.5039569352003271,
+          "5": -0.4621309303638008,
+          "10": -0.4103279128157884
+        },
+        "full_sample_quantile_spread_by_horizon": {
+          "1": 0.00025465849223477155,
+          "3": 0.000769315443307499,
+          "5": 0.001560955604317438,
+          "10": 0.0043531282301791695
+        },
+        "sample_count": 2076,
+        "regime_sample_count": 2160,
+        "regime_sample_ratio": 1.0,
+        "signal_flip_rate": 0.000462962962962963,
+        "stress_windows": [
+          {
+            "name": "covid_312",
+            "start": "2020-02-15",
+            "end": "2020-04-15",
+            "sample_count": 0,
+            "factor_ic_by_horizon": {},
+            "strategy_return": 0.0,
+            "benchmark_return": 0.0,
+            "strategy_max_drawdown": 0.0,
+            "benchmark_max_drawdown": 0.0
+          },
+          {
+            "name": "may_2021_crash",
+            "start": "2021-04-15",
+            "end": "2021-07-31",
+            "sample_count": 0,
+            "factor_ic_by_horizon": {},
+            "strategy_return": 0.0,
+            "benchmark_return": 0.0,
+            "strategy_max_drawdown": 0.0,
+            "benchmark_max_drawdown": 0.0
+          },
+          {
+            "name": "ftx_collapse",
+            "start": "2022-11-01",
+            "end": "2022-12-15",
+            "sample_count": 0,
+            "factor_ic_by_horizon": {},
+            "strategy_return": 0.0,
+            "benchmark_return": 0.0,
+            "strategy_max_drawdown": 0.0,
+            "benchmark_max_drawdown": 0.0
+          },
+          {
+            "name": "etf_pullback_2024",
+            "start": "2024-03-01",
+            "end": "2024-08-31",
+            "sample_count": 1464,
+            "factor_ic_by_horizon": {
+              "1": 0.02015618663213352,
+              "3": 0.034774715855886276,
+              "5": 0.03863729121380418,
+              "10": 0.02719174042086757
+            },
+            "strategy_return": -0.023670011851804063,
+            "benchmark_return": -0.01418019191749853,
+            "strategy_max_drawdown": -0.1082878587510574,
+            "benchmark_max_drawdown": -0.19418302873836368
+          }
+        ],
+        "verdict": "weak_pass",
+        "reject_reasons": [
+          "LOW_PRIMARY_ICIR"
+        ],
+        "score": 0.39356574838447844
+      },
+      "updated_at": "2026-03-18T15:01:59.974930+00:00"
+    },
+    {
+      "entry_id": "evaluate_strategy:5b730d5184ec",
+      "task_type": "evaluate_strategy",
+      "command": "evaluate-strategy",
+      "inputs": {
+        "factor_id": "btc_okx_cost_report_smoke_btc_regime_floor_72h",
+        "dataset_id": "okx_btc_usdt_swap_1h_funding_q1_2024"
+      },
+      "status": "completed",
+      "summary": "Strategy evaluation for `btc_okx_cost_report_smoke_btc_regime_floor_72h` used provider=fallback; CAGR=174.46%, Sharpe=3.20, MaxDD=-10.83%.",
+      "artifact_paths": [
+        "C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.runtime\\experiments\\tasks\\btc_okx_cost_report_smoke\\evaluate_strategy\\strategy_evaluation_result.json"
+      ],
+      "payload": {
+        "factor_id": "btc_okx_cost_report_smoke_btc_regime_floor_72h",
+        "report_provider": "fallback",
+        "report_path": null,
+        "metrics": {
+          "cagr": 1.7446386240888003,
+          "sharpe": 3.1987575294040806,
+          "sortino": 5.30950253975678,
+          "calmar": 16.111119420141645,
+          "max_drawdown": -0.10828785875100055,
+          "volatility": 0.3327694604108971
+        },
+        "benchmark_metrics": {
+          "cagr": 3.257893891226746,
+          "sharpe": 2.810810832316562,
+          "sortino": 4.456824210777613,
+          "calmar": 16.77743885443595,
+          "max_drawdown": -0.19418302873834403,
+          "volatility": 0.573867964637526
+        },
+        "summary": "Strategy evaluation for `btc_okx_cost_report_smoke_btc_regime_floor_72h` used provider=fallback; CAGR=174.46%, Sharpe=3.20, MaxDD=-10.83%.",
+        "provider_message": "intraday returns use native fallback metrics; quantstats tearsheet is skipped"
+      },
+      "updated_at": "2026-03-18T15:02:00.058137+00:00"
+    },
+    {
+      "entry_id": "build_report:cd715c978e57",
+      "task_type": "build_report",
+      "command": "build-report",
+      "inputs": {
+        "research_goal": "configs\\examples\\research_goal.btc_alpha_beta_overlay_1h.json",
+        "dataset_id": "okx_btc_usdt_swap_1h_funding_q1_2024"
+      },
+      "status": "completed",
+      "summary": "Built session report.",
+      "artifact_paths": [
+        "C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.runtime\\experiments\\reports\\btc_okx_cost_report_smoke\\report.md",
+        "C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.runtime\\experiments\\reports\\btc_okx_cost_report_smoke\\report.json"
+      ],
+      "payload": {
+        "run_id": "btc_okx_cost_report_smoke",
+        "title": "针对BTC单资产1小时级数据，继续第二轮alpha研究，优先挖掘适合alpha与beta融合的动态暴露因子。目标是在保留中期上涨beta的前提下，通过短周期趋势延续、回撤后再启动、波动放大刹车与局部过热降权，提升收益回撤比并减少无效追涨。",
+        "summary": "Executed 5 tasks in this run.",
+        "highlights": [
+          "Market data validation: passed.",
+          "Backtest used resolved provider `local`.",
+          "Net backtest returns include transaction costs and funding.",
+          "Factor verdict: weak_pass.",
+          "Strategy evaluation provider: fallback."
+        ],
+        "key_metrics": {
+          "resolved_provider": "local",
+          "execution_mode": "local",
+          "total_trading_cost": 0.014925326281394043,
+          "total_funding_cost": 0.0,
+          "factor_verdict": "weak_pass",
+          "strategy_cagr": 1.7446386240888003,
+          "strategy_sharpe": 3.1987575294040806,
+          "strategy_max_drawdown": -0.10828785875100055,
+          "strategy_provider": "fallback"
+        },
+        "completed_tasks": [
+          "generate_factor_candidates",
+          "validate_market_data",
+          "run_backtest",
+          "validate_factor_on_market",
+          "evaluate_strategy"
+        ],
+        "artifact_paths": [
+          "C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.runtime\\experiments\\tasks\\btc_okx_cost_report_smoke\\generate_factor_candidates\\factor_candidates.json",
+          "C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.runtime\\experiments\\tasks\\btc_okx_cost_report_smoke\\validate_market_data\\validation_result.json",
+          "C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.runtime\\experiments\\tasks\\btc_okx_cost_report_smoke\\run_backtest\\backtest_result.json",
+          "C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.runtime\\experiments\\tasks\\btc_okx_cost_report_smoke\\run_backtest\\workflow.yaml",
+          "C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.runtime\\experiments\\tasks\\btc_okx_cost_report_smoke\\run_backtest\\factor_values.csv",
+          "C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.runtime\\experiments\\tasks\\btc_okx_cost_report_smoke\\run_backtest\\strategy_returns.csv",
+          "C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.runtime\\experiments\\tasks\\btc_okx_cost_report_smoke\\run_backtest\\benchmark_returns.csv",
+          "C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.runtime\\experiments\\tasks\\btc_okx_cost_report_smoke\\validate_factor_on_market\\btc_okx_cost_report_smoke_btc_regime_floor_72h.validation.json",
+          "C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.runtime\\experiments\\tasks\\btc_okx_cost_report_smoke\\evaluate_strategy\\strategy_evaluation_result.json"
+        ],
+        "notes": [
+          "This report is assembled from task-level artifacts.",
+          "Fallback providers are called out explicitly when they were used."
+        ]
+      },
+      "updated_at": "2026-03-18T15:02:00.074942+00:00"
+    },
+    {
+      "entry_id": "record_task:bc36c1b1848b",
+      "task_type": "record_task",
+      "command": "record-task",
+      "inputs": {
+        "recorded_task": "build_report"
+      },
+      "status": "completed",
+      "summary": "Recorded task `build_report` to MLflow metadata.",
+      "artifact_paths": [
+        "C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.runtime\\experiments\\tasks\\btc_okx_cost_report_smoke\\record_task\\build_report.json"
+      ],
+      "payload": {
+        "tracking_uri": "file:///C:/Users/11587/.codex/worktrees/073e/%E5%BC%80%E5%8F%91%E5%B7%A5%E4%BD%9C%E6%B5%810/.runtime/experiments/mlruns",
+        "resolved_tracking_uri": "file:///C:/Users/11587/.codex/worktrees/073e/%E5%BC%80%E5%8F%91%E5%B7%A5%E4%BD%9C%E6%B5%810/.runtime/experiments/mlruns",
+        "recorded_task": "build_report",
+        "mlflow_available": true,
+        "mlflow_status": "recorded",
+        "provider_message": null,
+        "metadata_path": "C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.runtime\\experiments\\tasks\\btc_okx_cost_report_smoke\\record_task\\build_report.json"
+      },
+      "updated_at": "2026-03-18T15:02:00.509817+00:00"
+    }
+  ]
+}

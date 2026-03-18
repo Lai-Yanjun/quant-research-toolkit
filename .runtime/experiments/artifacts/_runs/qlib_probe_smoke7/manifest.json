@@ -1,0 +1,80 @@
+{
+  "run_id": "qlib_probe_smoke7",
+  "task_records": [
+    {
+      "entry_id": "generate_factor_candidates:10f0c4906237",
+      "task_type": "generate_factor_candidates",
+      "command": "generate-factor-candidates",
+      "inputs": {
+        "research_goal": "configs\\examples\\research_goal.trend_boll_rsi.json"
+      },
+      "status": "completed",
+      "summary": "生成 3 个候选因子，模式：template_fallback",
+      "artifact_paths": [
+        "C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.runtime\\experiments\\tasks\\qlib_probe_smoke7\\generate_factor_candidates\\factor_candidates.json"
+      ],
+      "payload": {
+        "generation_mode": "template_fallback",
+        "proposal_count": 3,
+        "roles": [
+          "alpha_trend",
+          "alpha_reentry",
+          "vol_brake"
+        ]
+      },
+      "updated_at": "2026-03-18T11:43:17.011354+00:00"
+    },
+    {
+      "entry_id": "run_backtest:2f56a9acc0e8",
+      "task_type": "run_backtest",
+      "command": "run-backtest",
+      "inputs": {
+        "factor_id": "qlib_probe_smoke7_btc_trend_efficiency_24h",
+        "dataset_id": "sample",
+        "workflow_template": "configs\\qlib\\poc_workflow.yaml"
+      },
+      "status": "completed",
+      "summary": "Backtest for `qlib_probe_smoke7_btc_trend_efficiency_24h` completed with proxy metrics after a successful Qlib workflow run.",
+      "artifact_paths": [
+        "C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.runtime\\experiments\\tasks\\qlib_probe_smoke7\\run_backtest\\backtest_result.json",
+        "C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.runtime\\experiments\\tasks\\qlib_probe_smoke7\\run_backtest\\workflow.yaml",
+        "C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.runtime\\experiments\\tasks\\qlib_probe_smoke7\\run_backtest\\factor_values.csv",
+        "C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.runtime\\experiments\\tasks\\qlib_probe_smoke7\\run_backtest\\strategy_returns.csv",
+        "C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.runtime\\experiments\\tasks\\qlib_probe_smoke7\\run_backtest\\benchmark_returns.csv"
+      ],
+      "payload": {
+        "factor_id": "qlib_probe_smoke7_btc_trend_efficiency_24h",
+        "execution_mode": "proxy",
+        "metrics": {
+          "annual_return": -0.12572456291038736,
+          "baseline_annual_return": -0.267649610577652,
+          "max_drawdown": -0.11559621570372836,
+          "baseline_max_drawdown": -0.2341952938042855,
+          "sharpe": -1.2898005786168345,
+          "avg_exposure": 0.5584133456162576
+        },
+        "workflow_path": "C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.runtime\\experiments\\tasks\\qlib_probe_smoke7\\run_backtest\\workflow.yaml",
+        "factor_values_path": "C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.runtime\\experiments\\tasks\\qlib_probe_smoke7\\run_backtest\\factor_values.csv",
+        "strategy_returns_path": "C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.runtime\\experiments\\tasks\\qlib_probe_smoke7\\run_backtest\\strategy_returns.csv",
+        "benchmark_returns_path": "C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.runtime\\experiments\\tasks\\qlib_probe_smoke7\\run_backtest\\benchmark_returns.csv",
+        "requested_provider": "qlib",
+        "resolved_provider": "proxy",
+        "provider_message": "Qlib was invoked as an environment probe, but parsed Qlib outputs are not wired into this toolkit yet, so proxy returns remain the source of truth.",
+        "diagnostics": {
+          "provider_uri": "C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\data\\qlib",
+          "build_diagnostics": {
+            "expression_source": "qlib_expression",
+            "fallback_used": false
+          },
+          "qlib_probe": {
+            "status": "success",
+            "return_code": 0,
+            "stdout_tail": "ModuleNotFoundError. CatBoostModel are skipped. (optional: maybe installing CatBoostModel can fix it.)\nModuleNotFoundError. XGBModel is skipped(optional: maybe installing xgboost can fix it).\nModuleNotFoundError.  PyTorch models are skipped (optional: maybe installing pytorch can fix it).\nTraining until validation scores don't improve for 50 rounds\n[20]\ttrain's l2: 0.990585\tvalid's l2: 0.99431\n[40]\ttrain's l2: 0.986931\tvalid's l2: 0.993693\n[60]\ttrain's l2: 0.984352\tvalid's l2: 0.99349\n[80]\ttrain's l2: 0.982319\tvalid's l2: 0.993382\n[100]\ttrain's l2: 0.980442\tvalid's l2: 0.99331\n[120]\ttrain's l2: 0.97871\tvalid's l2: 0.993247\n[140]\ttrain's l2: 0.976987\tvalid's l2: 0.993334\n[160]\ttrain's l2: 0.97536\tvalid's l2: 0.993338\nEarly stopping, best iteration is:\n[122]\ttrain's l2: 0.978519\tvalid's l2: 0.993238\n",
+            "stderr_tail": "uncommitted code of $CWD(C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0) when run git status.\n[8612:MainThread](2026-03-18 12:43:19,027) INFO - qlib.workflow - [recorder.py:378] - Fail to log the uncommitted code of $CWD(C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0) when run git diff --cached.\n[8612:MainThread](2026-03-18 12:48:24,057) INFO - qlib.timer - [log.py:127] - Time cost: 302.258s | Loading data Done\n[8612:MainThread](2026-03-18 12:48:24,907) INFO - qlib.timer - [log.py:127] - Time cost: 0.366s | DropnaLabel Done\n[8612:MainThread](2026-03-18 12:48:27,374) INFO - qlib.timer - [log.py:127] - Time cost: 2.466s | CSZScoreNorm Done\n[8612:MainThread](2026-03-18 12:48:27,416) INFO - qlib.timer - [log.py:127] - Time cost: 3.358s | fit & process data Done\n[8612:MainThread](2026-03-18 12:48:27,416) INFO - qlib.timer - [log.py:127] - Time cost: 305.617s | Init data Done\n[8612:MainThread](2026-03-18 12:48:55,889) INFO - qlib.timer - [log.py:127] - Time cost: 0.584s | waiting `async_log` Done\n"
+          }
+        }
+      },
+      "updated_at": "2026-03-18T11:48:55.934203+00:00"
+    }
+  ]
+}

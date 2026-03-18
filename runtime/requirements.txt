@@ -3,7 +3,10 @@ PyYAML>=6.0
 pandera[pandas]>=0.19
 pandas>=2.2
 mlflow>=3.0
-qlib>=0.9.7
+# Qlib is optional in this toolkit. The import package is `qlib`,
+# while the published distribution is `pyqlib` and currently requires
+# an older Python runtime than 3.14.
+pyqlib>=0.9.7; python_version < "3.12"
 alphalens-reloaded>=0.4
 quantstats>=0.0.62
 google-genai>=1.0

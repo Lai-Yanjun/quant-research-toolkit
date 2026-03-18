@@ -8,6 +8,7 @@ import pandas as pd
 
 from app.artifact_store import ArtifactStore
 from app.contracts import FactorProposal, StrategyEvaluationResult, TaskResult
+from app.returns_analysis import build_annualization_profile, compute_extended_metrics
 
 try:
     import quantstats as qs
@@ -61,7 +62,8 @@ class QuantStatsAdapter:
         benchmark_returns: pd.Series,
         report_path: Path,
     ) -> StrategyEvaluationResult:
-        if qs is not None:
+        fallback_reason = "quantstats dependency unavailable"
+        if qs is not None and self._supports_quantstats(strategy_returns):
             try:
                 metrics = self._quantstats_metrics(strategy_returns)
                 benchmark_metrics = self._quantstats_metrics(benchmark_returns)
@@ -78,9 +80,12 @@ class QuantStatsAdapter:
                     metrics=metrics,
                     benchmark_metrics=benchmark_metrics,
                     summary=self._build_summary(factor_id, metrics, "quantstats"),
+                    provider_message=None,
                 )
-            except Exception:
-                pass
+            except Exception as exc:
+                fallback_reason = str(exc)
+        elif qs is not None:
+            fallback_reason = "intraday returns use native fallback metrics; quantstats tearsheet is skipped"
 
         metrics = self._fallback_metrics(strategy_returns)
         benchmark_metrics = self._fallback_metrics(benchmark_returns)
@@ -91,6 +96,7 @@ class QuantStatsAdapter:
             metrics=metrics,
             benchmark_metrics=benchmark_metrics,
             summary=self._build_summary(factor_id, metrics, "fallback"),
+            provider_message=fallback_reason,
         )
 
     def _normalize_returns(self, returns: pd.Series) -> pd.Series:
@@ -111,33 +117,21 @@ class QuantStatsAdapter:
         }
 
     def _fallback_metrics(self, returns: pd.Series) -> dict[str, float]:
-        nav = (1.0 + returns).cumprod()
-        periods = max(len(nav), 1)
-        annual_factor = 252 / periods
-        std = float(returns.std())
-        downside_std = float(returns.clip(upper=0).std())
-        max_drawdown = float((nav / nav.cummax() - 1.0).min()) if not nav.empty else 0.0
-        annual_return = float(nav.iloc[-1] ** annual_factor - 1.0) if not nav.empty else 0.0
-        sharpe = float((returns.mean() / std) * np.sqrt(252)) if std > 0 else 0.0
-        sortino = float((returns.mean() / downside_std) * np.sqrt(252)) if downside_std > 0 else 0.0
-        calmar = float(annual_return / abs(max_drawdown)) if max_drawdown < 0 else 0.0
-        volatility = float(std * np.sqrt(252))
+        metrics = compute_extended_metrics(returns)
         return {
-            "cagr": annual_return,
-            "sharpe": sharpe,
-            "sortino": sortino,
-            "calmar": calmar,
-            "max_drawdown": max_drawdown,
-            "volatility": volatility,
+            "cagr": float(metrics["cagr"]),
+            "sharpe": float(metrics["sharpe"]),
+            "sortino": float(metrics["sortino"]),
+            "calmar": float(metrics["calmar"]),
+            "max_drawdown": float(metrics["max_drawdown"]),
+            "volatility": float(metrics["volatility"]),
         }
 
     def _build_summary(self, factor_id: str, metrics: dict[str, float], provider: str) -> str:
         return (
-            f"因子 `{factor_id}` 已完成策略评估，"
-            f"provider={provider}，"
-            f"CAGR={metrics['cagr']:.2%}，"
-            f"Sharpe={metrics['sharpe']:.2f}，"
-            f"MaxDD={metrics['max_drawdown']:.2%}"
+            f"Strategy evaluation for `{factor_id}` used provider={provider}; "
+            f"CAGR={metrics['cagr']:.2%}, Sharpe={metrics['sharpe']:.2f}, "
+            f"MaxDD={metrics['max_drawdown']:.2%}."
         )
 
     def _safe_float(self, value: object) -> float:
@@ -147,3 +141,7 @@ class QuantStatsAdapter:
             return float(value)
         except Exception:
             return 0.0
+
+    def _supports_quantstats(self, returns: pd.Series) -> bool:
+        profile = build_annualization_profile(returns.index)
+        return profile.periods_per_year <= 365.25 + 1e-6

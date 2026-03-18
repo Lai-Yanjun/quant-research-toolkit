@@ -1,0 +1,46 @@
+{
+  "items": [
+    {
+      "factor_id": "smoke_report_fresh_btc_trend_efficiency_24h",
+      "hypothesis": "上涨延续更偏好稳步推进而非高噪音脉冲，趋势收益需要用波动归一化后再判断。",
+      "qlib_expression": "($close / Ref($close, 24) - 1) / (Std($close / Ref($close, 1) - 1, 24) + 1e-6)",
+      "required_features": [
+        "$close"
+      ],
+      "expected_direction": "positive",
+      "rebalance_frequency": "1d",
+      "strategy_type": "dynamic_exposure_overlay",
+      "notes": "模板候选：以 24h 动量除以 24h 波动，优先保留质量更高的上涨趋势。",
+      "role": "alpha_trend",
+      "signal_postprocess": null
+    },
+    {
+      "factor_id": "smoke_report_fresh_btc_pullback_reentry_48h",
+      "hypothesis": "中期趋势仍向上时，短期回踩到均值下方往往带来更好的再进入位置。",
+      "qlib_expression": "(Mean($close, 48) / Ref(Mean($close, 48), 1)) * (Mean($close, 12) / $close)",
+      "required_features": [
+        "$close"
+      ],
+      "expected_direction": "positive",
+      "rebalance_frequency": "1d",
+      "strategy_type": "dynamic_exposure_overlay",
+      "notes": "模板候选：中期均线继续抬升时，价格短暂跌破 12h 均值会抬高 re-entry 分数。",
+      "role": "alpha_reentry",
+      "signal_postprocess": null
+    },
+    {
+      "factor_id": "smoke_report_fresh_btc_vol_brake_6h24h",
+      "hypothesis": "短期波动突然高于近期常态时，哪怕趋势未坏，也应降低风险暴露。",
+      "qlib_expression": "Std($close / Ref($close, 1) - 1, 6) / (Mean(Std($close / Ref($close, 1) - 1, 6), 24) + 1e-6)",
+      "required_features": [
+        "$close"
+      ],
+      "expected_direction": "negative",
+      "rebalance_frequency": "1d",
+      "strategy_type": "dynamic_exposure_overlay",
+      "notes": "模板候选：6h 实现波动高于 24h 常态时触发 volatility brake。",
+      "role": "vol_brake",
+      "signal_postprocess": null
+    }
+  ]
+}

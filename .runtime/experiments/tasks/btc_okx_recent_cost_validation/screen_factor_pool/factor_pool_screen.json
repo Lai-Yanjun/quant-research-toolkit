@@ -1,0 +1,82 @@
+{
+  "dataset_id": "okx_btc_usdt_swap_1h_recent_window",
+  "instrument": "BTC-USDT-SWAP",
+  "screening_scope": "regime",
+  "regime_name": "manual_bull_windows",
+  "regime_windows": [
+    {
+      "start": "2024-01-01",
+      "end": "2024-04-30"
+    },
+    {
+      "start": "2024-09-01",
+      "end": "2024-12-31"
+    },
+    {
+      "start": "2025-04-01",
+      "end": "2025-10-31"
+    }
+  ],
+  "regime_sample_ratio": 0.2000547195622435,
+  "evaluated_factors": [
+    "btc_okx_recent_cost_validation_btc_regime_floor_72h",
+    "btc_okx_recent_cost_validation_btc_trend_efficiency_24h",
+    "btc_okx_recent_cost_validation_btc_pullback_reentry_48h",
+    "btc_okx_recent_cost_validation_btc_overheat_deviation_8h",
+    "btc_okx_recent_cost_validation_btc_vol_brake_6h24h"
+  ],
+  "whitelist": [],
+  "selected_factors": [],
+  "factor_scores": {
+    "btc_okx_recent_cost_validation_btc_regime_floor_72h": -5.53255752213931,
+    "btc_okx_recent_cost_validation_btc_trend_efficiency_24h": -16.569069758056106,
+    "btc_okx_recent_cost_validation_btc_pullback_reentry_48h": 9.505317446948881,
+    "btc_okx_recent_cost_validation_btc_overheat_deviation_8h": 7.1699935889414315,
+    "btc_okx_recent_cost_validation_btc_vol_brake_6h24h": -7.0494449809228446
+  },
+  "role_map": {
+    "btc_okx_recent_cost_validation_btc_regime_floor_72h": "beta_base",
+    "btc_okx_recent_cost_validation_btc_trend_efficiency_24h": "alpha_trend",
+    "btc_okx_recent_cost_validation_btc_pullback_reentry_48h": "alpha_reentry",
+    "btc_okx_recent_cost_validation_btc_overheat_deviation_8h": "alpha_overheat",
+    "btc_okx_recent_cost_validation_btc_vol_brake_6h24h": "vol_brake"
+  },
+  "orthogonality_matrix": {
+    "btc_okx_recent_cost_validation_btc_regime_floor_72h": {
+      "btc_okx_recent_cost_validation_btc_regime_floor_72h": 1.0,
+      "btc_okx_recent_cost_validation_btc_trend_efficiency_24h": 0.09048271699527582,
+      "btc_okx_recent_cost_validation_btc_pullback_reentry_48h": -0.016699881656217292,
+      "btc_okx_recent_cost_validation_btc_overheat_deviation_8h": -0.025721667269415053,
+      "btc_okx_recent_cost_validation_btc_vol_brake_6h24h": 0.002715216253058447
+    },
+    "btc_okx_recent_cost_validation_btc_trend_efficiency_24h": {
+      "btc_okx_recent_cost_validation_btc_regime_floor_72h": 0.09048271699527582,
+      "btc_okx_recent_cost_validation_btc_trend_efficiency_24h": 1.0,
+      "btc_okx_recent_cost_validation_btc_pullback_reentry_48h": -0.5019114142901799,
+      "btc_okx_recent_cost_validation_btc_overheat_deviation_8h": -0.4819210573498022,
+      "btc_okx_recent_cost_validation_btc_vol_brake_6h24h": 0.03102783220602348
+    },
+    "btc_okx_recent_cost_validation_btc_pullback_reentry_48h": {
+      "btc_okx_recent_cost_validation_btc_regime_floor_72h": -0.016699881656217292,
+      "btc_okx_recent_cost_validation_btc_trend_efficiency_24h": -0.5019114142901799,
+      "btc_okx_recent_cost_validation_btc_pullback_reentry_48h": 1.0,
+      "btc_okx_recent_cost_validation_btc_overheat_deviation_8h": 0.7662308248810948,
+      "btc_okx_recent_cost_validation_btc_vol_brake_6h24h": -0.059088104957442614
+    },
+    "btc_okx_recent_cost_validation_btc_overheat_deviation_8h": {
+      "btc_okx_recent_cost_validation_btc_regime_floor_72h": -0.025721667269415053,
+      "btc_okx_recent_cost_validation_btc_trend_efficiency_24h": -0.4819210573498022,
+      "btc_okx_recent_cost_validation_btc_pullback_reentry_48h": 0.766230824881095,
+      "btc_okx_recent_cost_validation_btc_overheat_deviation_8h": 0.9999999999999999,
+      "btc_okx_recent_cost_validation_btc_vol_brake_6h24h": -0.012561546939293821
+    },
+    "btc_okx_recent_cost_validation_btc_vol_brake_6h24h": {
+      "btc_okx_recent_cost_validation_btc_regime_floor_72h": 0.002715216253058447,
+      "btc_okx_recent_cost_validation_btc_trend_efficiency_24h": 0.031027832206023478,
+      "btc_okx_recent_cost_validation_btc_pullback_reentry_48h": -0.059088104957442614,
+      "btc_okx_recent_cost_validation_btc_overheat_deviation_8h": -0.012561546939293821,
+      "btc_okx_recent_cost_validation_btc_vol_brake_6h24h": 1.0
+    }
+  },
+  "summary": "Evaluated 5 factors, whitelisted 0, selected 0 for composition."
+}

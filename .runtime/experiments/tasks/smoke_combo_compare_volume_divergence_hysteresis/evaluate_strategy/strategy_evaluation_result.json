@@ -1,0 +1,23 @@
+{
+  "factor_id": "smoke_combo_compare_volume_divergence_hysteresis",
+  "report_provider": "quantstats",
+  "report_path": "C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.runtime\\experiments\\tasks\\smoke_combo_compare_volume_divergence_hysteresis\\evaluate_strategy\\quantstats_report.html",
+  "metrics": {
+    "cagr": -0.08244322618334143,
+    "sharpe": -1.791957478599638,
+    "sortino": -1.9734745771927085,
+    "calmar": -1.137915299225131,
+    "max_drawdown": -0.07245110970867652,
+    "volatility": 0.047378609868986794
+  },
+  "benchmark_metrics": {
+    "cagr": -0.267649610577652,
+    "sharpe": -1.7808674326060818,
+    "sortino": -2.3111500675028074,
+    "calmar": -1.1428479463866765,
+    "max_drawdown": -0.2341952938042855,
+    "volatility": 0.16700673860775425
+  },
+  "summary": "Strategy evaluation for `smoke_combo_compare_volume_divergence_hysteresis` used provider=quantstats; CAGR=-8.24%, Sharpe=-1.79, MaxDD=-7.25%.",
+  "provider_message": null
+}

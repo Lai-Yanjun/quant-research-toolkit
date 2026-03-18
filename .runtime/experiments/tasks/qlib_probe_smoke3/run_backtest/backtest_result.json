@@ -1,0 +1,32 @@
+{
+  "factor_id": "qlib_probe_smoke3_btc_trend_efficiency_24h",
+  "execution_mode": "proxy",
+  "metrics": {
+    "annual_return": -0.12572456291038736,
+    "baseline_annual_return": -0.267649610577652,
+    "max_drawdown": -0.11559621570372836,
+    "baseline_max_drawdown": -0.2341952938042855,
+    "sharpe": -1.2898005786168345,
+    "avg_exposure": 0.5584133456162576
+  },
+  "workflow_path": "C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.runtime\\experiments\\tasks\\qlib_probe_smoke3\\run_backtest\\workflow.yaml",
+  "factor_values_path": "C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.runtime\\experiments\\tasks\\qlib_probe_smoke3\\run_backtest\\factor_values.csv",
+  "strategy_returns_path": "C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.runtime\\experiments\\tasks\\qlib_probe_smoke3\\run_backtest\\strategy_returns.csv",
+  "benchmark_returns_path": "C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.runtime\\experiments\\tasks\\qlib_probe_smoke3\\run_backtest\\benchmark_returns.csv",
+  "requested_provider": "qlib",
+  "resolved_provider": "proxy",
+  "provider_message": "Qlib was invoked as an environment probe, but parsed Qlib outputs are not wired into this toolkit yet, so proxy returns remain the source of truth.",
+  "diagnostics": {
+    "provider_uri": "C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\data\\qlib",
+    "build_diagnostics": {
+      "expression_source": "qlib_expression",
+      "fallback_used": false
+    },
+    "qlib_probe": {
+      "status": "failed",
+      "return_code": 1,
+      "stdout_tail": "PermissionError: [Errno 13] Permission denied: 'C:\\\\Users\\\\11587\\\\.codex\\\\worktrees\\\\073e\\\\����������0\\\\.runtime\\\\tmp\\\\qlib_probe\\\\tmp_z2y1p36\\\\task'\n",
+      "stderr_tail": "in _log_task_info\n    R.save_objects(**{\"task\": task_config})  # keep the original format and datatype\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\11587\\.codex\\worktrees\\073e\\����������0\\.conda-qlib\\Lib\\site-packages\\qlib\\workflow\\__init__.py\", line 534, in save_objects\n    self.get_exp().get_recorder(start=True).save_objects(local_path, artifact_path, **kwargs)\n  File \"C:\\Users\\11587\\.codex\\worktrees\\073e\\����������0\\.conda-qlib\\Lib\\site-packages\\qlib\\workflow\\recorder.py\", line 409, in save_objects\n    Serializable.general_dump(data, path)\n  File \"C:\\Users\\11587\\.codex\\worktrees\\073e\\����������0\\.conda-qlib\\Lib\\site-packages\\qlib\\utils\\serial.py\", line 188, in general_dump\n    with path.open(\"wb\") as f:\n         ^^^^^^^^^^^^^^^\n  File \"C:\\Users\\11587\\.codex\\worktrees\\073e\\����������0\\.conda-qlib\\Lib\\pathlib.py\", line 1044, in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"
+    }
+  }
+}

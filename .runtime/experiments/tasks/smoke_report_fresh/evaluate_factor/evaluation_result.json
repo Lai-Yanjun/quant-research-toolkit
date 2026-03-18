@@ -1,0 +1,11 @@
+{
+  "factor_id": "smoke_report_fresh_btc_trend_efficiency_24h",
+  "ic_mean": -0.005714285714285711,
+  "ic_ir": -0.013426106062458107,
+  "turnover": 0.28846153846153844,
+  "quantile_spread": 9.089444765753268e-05,
+  "stability_flag": "reject",
+  "reject_reason": "ALPHA_LOW_IC",
+  "evaluation_provider": "fallback",
+  "provider_message": "Index must be a MultiIndex"
+}

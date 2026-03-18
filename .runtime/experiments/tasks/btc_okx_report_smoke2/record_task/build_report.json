@@ -1,0 +1,52 @@
+{
+  "task_type": "build_report",
+  "run_id": "btc_okx_report_smoke2",
+  "status": "completed",
+  "summary": "Built session report.",
+  "artifact_paths": [
+    "C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.runtime\\experiments\\reports\\btc_okx_report_smoke2\\report.md",
+    "C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.runtime\\experiments\\reports\\btc_okx_report_smoke2\\report.json"
+  ],
+  "payload": {
+    "run_id": "btc_okx_report_smoke2",
+    "title": "针对BTC单资产1小时级数据，继续第二轮alpha研究，优先挖掘适合alpha与beta融合的动态暴露因子。目标是在保留中期上涨beta的前提下，通过短周期趋势延续、回撤后再启动、波动放大刹车与局部过热降权，提升收益回撤比并减少无效追涨。",
+    "summary": "Executed 5 tasks in this run.",
+    "highlights": [
+      "Market data validation: passed.",
+      "Backtest used resolved provider `local`.",
+      "Factor verdict: weak_pass.",
+      "Strategy evaluation provider: fallback."
+    ],
+    "key_metrics": {
+      "resolved_provider": "local",
+      "execution_mode": "local",
+      "factor_verdict": "weak_pass",
+      "strategy_cagr": 1.4957097816219318,
+      "strategy_sharpe": 2.8580139777152733,
+      "strategy_max_drawdown": -0.11086570502602766,
+      "strategy_provider": "fallback"
+    },
+    "completed_tasks": [
+      "generate_factor_candidates",
+      "validate_market_data",
+      "run_backtest",
+      "validate_factor_on_market",
+      "evaluate_strategy"
+    ],
+    "artifact_paths": [
+      "C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.runtime\\experiments\\tasks\\btc_okx_report_smoke2\\generate_factor_candidates\\factor_candidates.json",
+      "C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.runtime\\experiments\\tasks\\btc_okx_report_smoke2\\validate_market_data\\validation_result.json",
+      "C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.runtime\\experiments\\tasks\\btc_okx_report_smoke2\\run_backtest\\backtest_result.json",
+      "C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.runtime\\experiments\\tasks\\btc_okx_report_smoke2\\run_backtest\\workflow.yaml",
+      "C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.runtime\\experiments\\tasks\\btc_okx_report_smoke2\\run_backtest\\factor_values.csv",
+      "C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.runtime\\experiments\\tasks\\btc_okx_report_smoke2\\run_backtest\\strategy_returns.csv",
+      "C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.runtime\\experiments\\tasks\\btc_okx_report_smoke2\\run_backtest\\benchmark_returns.csv",
+      "C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.runtime\\experiments\\tasks\\btc_okx_report_smoke2\\validate_factor_on_market\\btc_okx_report_smoke2_btc_regime_floor_72h.validation.json",
+      "C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.runtime\\experiments\\tasks\\btc_okx_report_smoke2\\evaluate_strategy\\strategy_evaluation_result.json"
+    ],
+    "notes": [
+      "This report is assembled from task-level artifacts.",
+      "Fallback providers are called out explicitly when they were used."
+    ]
+  }
+}

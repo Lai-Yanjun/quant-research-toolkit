@@ -1,0 +1,31 @@
+{
+  "factor_id": "qlib_probe_smoke9_btc_trend_efficiency_24h",
+  "execution_mode": "proxy",
+  "metrics": {
+    "annual_return": -0.12572456291038736,
+    "baseline_annual_return": -0.267649610577652,
+    "max_drawdown": -0.11559621570372836,
+    "baseline_max_drawdown": -0.2341952938042855,
+    "sharpe": -1.2898005786168345,
+    "avg_exposure": 0.5584133456162576
+  },
+  "workflow_path": "C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.runtime\\experiments\\tasks\\qlib_probe_smoke9\\run_backtest\\workflow.yaml",
+  "factor_values_path": "C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.runtime\\experiments\\tasks\\qlib_probe_smoke9\\run_backtest\\factor_values.csv",
+  "strategy_returns_path": "C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.runtime\\experiments\\tasks\\qlib_probe_smoke9\\run_backtest\\strategy_returns.csv",
+  "benchmark_returns_path": "C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.runtime\\experiments\\tasks\\qlib_probe_smoke9\\run_backtest\\benchmark_returns.csv",
+  "requested_provider": "qlib",
+  "resolved_provider": "proxy",
+  "provider_message": "Qlib was invoked as an environment probe, but parsed Qlib outputs are not wired into this toolkit yet, so proxy returns remain the source of truth.",
+  "diagnostics": {
+    "provider_uri": "C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\data\\qlib",
+    "build_diagnostics": {
+      "expression_source": "qlib_expression",
+      "fallback_used": false
+    },
+    "qlib_probe": {
+      "status": "error",
+      "message": "Failed to download artifacts from path 'pred.pkl', please ensure that the path is correct.",
+      "traceback_tail": "=experiment_name)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.conda-qlib\\Lib\\site-packages\\qlib\\model\\trainer.py\", line 127, in task_train\n    _exe_task(task_config)\n  File \"C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.conda-qlib\\Lib\\site-packages\\qlib\\model\\trainer.py\", line 71, in _exe_task\n    r.generate()\n  File \"C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.conda-qlib\\Lib\\site-packages\\qlib\\workflow\\record_temp.py\", line 236, in generate\n    artifact_dict = self._generate(*args, **kwargs)\n                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.conda-qlib\\Lib\\site-packages\\qlib\\workflow\\record_temp.py\", line 467, in _generate\n    pred = self.load(\"pred.pkl\")\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.conda-qlib\\Lib\\site-packages\\qlib\\workflow\\record_temp.py\", line 107, in load\n    return self.load(name, parents=True)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.conda-qlib\\Lib\\site-packages\\qlib\\workflow\\record_temp.py\", line 108, in load\n    raise e\n  File \"C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.conda-qlib\\Lib\\site-packages\\qlib\\workflow\\record_temp.py\", line 102, in load\n    return self.recorder.load_object(self.get_path(name))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\runtime\\app\\execution.py\", line 306, in _patched_load_object\n    return original_load_object(recorder, name, unpickler=unpickler)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.conda-qlib\\Lib\\site-packages\\qlib\\workflow\\recorder.py\", line 437, in load_object\n    raise LoadObjectError(str(e)) from e\nqlib.utils.exceptions.LoadObjectError: Failed to download artifacts from path 'pred.pkl', please ensure that the path is correct.\n"
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "factor_id": "smoke_report_fresh_btc_trend_efficiency_24h",
+  "execution_mode": "proxy",
+  "metrics": {
+    "annual_return": -0.12572456291038736,
+    "baseline_annual_return": -0.267649610577652,
+    "max_drawdown": -0.11559621570372836,
+    "baseline_max_drawdown": -0.2341952938042855,
+    "sharpe": -1.2898005786168345,
+    "avg_exposure": 0.5584133456162576
+  },
+  "workflow_path": "C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.runtime\\experiments\\tasks\\smoke_report_fresh\\run_backtest\\workflow.yaml",
+  "factor_values_path": "C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.runtime\\experiments\\tasks\\smoke_report_fresh\\run_backtest\\factor_values.csv",
+  "strategy_returns_path": "C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.runtime\\experiments\\tasks\\smoke_report_fresh\\run_backtest\\strategy_returns.csv",
+  "benchmark_returns_path": "C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.runtime\\experiments\\tasks\\smoke_report_fresh\\run_backtest\\benchmark_returns.csv",
+  "requested_provider": "qlib",
+  "resolved_provider": "proxy",
+  "provider_message": "Falling back to proxy execution because Qlib is unavailable.",
+  "diagnostics": {
+    "provider_uri": "C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\data\\qlib",
+    "build_diagnostics": {
+      "expression_source": "qlib_expression",
+      "fallback_used": false
+    },
+    "qlib_probe": {
+      "status": "unavailable",
+      "message": "Qlib import or provider path is unavailable in the current environment."
+    }
+  }
+}

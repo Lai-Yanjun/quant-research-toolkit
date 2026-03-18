@@ -1,0 +1,1 @@
+C:\Users\11587\.codex\worktrees\073e\开发工作流0\run_task.py run-backtest --research-goal configs\examples\research_goal.trend_boll_rsi.json --run-id qlib_probe_smoke9

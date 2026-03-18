@@ -1,0 +1,23 @@
+{
+  "factor_id": "smoke_validation_report_overlay_strategy",
+  "report_provider": "quantstats",
+  "report_path": "C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.runtime\\experiments\\tasks\\smoke_validation_report_overlay_strategy\\evaluate_strategy\\quantstats_report.html",
+  "metrics": {
+    "cagr": -0.11088510392867479,
+    "sharpe": -1.2892696204778784,
+    "sortino": -1.7201540351678206,
+    "calmar": -1.0464913989838158,
+    "max_drawdown": -0.10595892525858175,
+    "volatility": 0.08813973395412747
+  },
+  "benchmark_metrics": {
+    "cagr": -0.267649610577652,
+    "sharpe": -1.7808674326060818,
+    "sortino": -2.3111500675028074,
+    "calmar": -1.1428479463866765,
+    "max_drawdown": -0.2341952938042855,
+    "volatility": 0.16700673860775425
+  },
+  "summary": "Strategy evaluation for `smoke_validation_report_overlay_strategy` used provider=quantstats; CAGR=-11.09%, Sharpe=-1.29, MaxDD=-10.60%.",
+  "provider_message": null
+}

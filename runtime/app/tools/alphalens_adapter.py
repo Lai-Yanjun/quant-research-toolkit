@@ -33,12 +33,16 @@ class AlphalensAdapter:
             task_type="evaluate_factor",
             run_id=run_id,
             status="completed" if result.stability_flag != "reject" else "failed",
-            summary=f"因子 `{proposal.factor_id}` 评估状态：{result.stability_flag}",
+            summary=(
+                f"Factor `{proposal.factor_id}` evaluation status: {result.stability_flag} "
+                f"via {result.evaluation_provider}."
+            ),
             artifact_paths=[str(output_path)],
             payload=result.model_dump(),
         )
 
     def _evaluate(self, proposal: FactorProposal, factor_series: pd.Series, prices: pd.DataFrame) -> EvaluationResult:
+        fallback_reason = "alphalens dependency unavailable"
         if al is not None:
             try:
                 factor_data = al.utils.get_clean_factor_and_forward_returns(
@@ -57,33 +61,60 @@ class AlphalensAdapter:
                     - quantile_returns.xs(1, level="factor_quantile").mean().mean()
                 )
                 turnover = self._turnover(factor_series)
-                return self._build_result(proposal.factor_id, ic_mean, ic_ir, turnover, quantile_spread, 0.01, 0.2, 0.5)
-            except Exception:
-                pass
+                return self._build_result(
+                    proposal.factor_id,
+                    ic_mean,
+                    ic_ir,
+                    turnover,
+                    quantile_spread,
+                    0.01,
+                    0.2,
+                    0.5,
+                    provider="alphalens",
+                    provider_message=None,
+                )
+            except Exception as exc:
+                fallback_reason = str(exc)
 
         future_returns = prices.pct_change().shift(-1).stack().rename("fwd_return")
         joined = pd.concat([factor_series.rename("factor"), future_returns], axis=1).dropna()
-        ic_by_date = joined.groupby(level="datetime").apply(
+        if isinstance(joined.index, pd.MultiIndex) and list(joined.index.names) != ["datetime", "instrument"]:
+            joined.index = joined.index.set_names(["datetime", "instrument"])
+        ic_by_date = joined.groupby(level=0).apply(
             lambda frame: frame["factor"].corr(frame["fwd_return"], method="spearman")
         ).dropna()
         ic_mean = float(ic_by_date.mean()) if not ic_by_date.empty else 0.0
         ic_std = float(ic_by_date.std()) if len(ic_by_date) > 1 else 0.0
         ic_ir = float(ic_mean / ic_std) if ic_std else 0.0
-        joined["quantile"] = joined.groupby(level="datetime")["factor"].transform(
+        joined["quantile"] = joined.groupby(level=0)["factor"].transform(
             lambda values: pd.qcut(values.rank(method="first"), 5, labels=False, duplicates="drop") + 1
         )
         top = joined.loc[joined["quantile"] == joined["quantile"].max(), "fwd_return"].mean()
         bottom = joined.loc[joined["quantile"] == joined["quantile"].min(), "fwd_return"].mean()
         quantile_spread = float(top - bottom) if pd.notna(top) and pd.notna(bottom) else 0.0
         turnover = self._turnover(factor_series)
-        return self._build_result(proposal.factor_id, ic_mean, ic_ir, turnover, quantile_spread, 0.005, 0.05, 0.7)
+        return self._build_result(
+            proposal.factor_id,
+            ic_mean,
+            ic_ir,
+            turnover,
+            quantile_spread,
+            0.005,
+            0.05,
+            0.7,
+            provider="fallback",
+            provider_message=fallback_reason,
+        )
 
     def _turnover(self, factor_series: pd.Series) -> float:
-        frame = factor_series.unstack("instrument")
+        series = factor_series
+        if isinstance(series.index, pd.MultiIndex) and list(series.index.names) != ["datetime", "instrument"]:
+            series.index = series.index.set_names(["datetime", "instrument"])
+        frame = series.unstack(level=-1)
         top_members = frame.rank(axis=1, pct=True) >= 0.8
         changes = top_members.astype(int).diff().abs().sum(axis=1)
         denom = top_members.sum(axis=1).replace(0, np.nan)
-        return float((changes / denom).fillna(0).mean())
+        return float((changes / denom).fillna(0.0).mean())
 
     def _build_result(
         self,
@@ -95,6 +126,8 @@ class AlphalensAdapter:
         min_ic_mean: float,
         min_ic_ir: float,
         max_turnover: float,
+        provider: str,
+        provider_message: str | None,
     ) -> EvaluationResult:
         reject_reason = None
         status = "pass"
@@ -120,4 +153,6 @@ class AlphalensAdapter:
             quantile_spread=quantile_spread,
             stability_flag=status,
             reject_reason=reject_reason,
+            evaluation_provider=provider,
+            provider_message=provider_message,
         )

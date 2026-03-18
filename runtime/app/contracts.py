@@ -7,6 +7,7 @@ from pydantic import BaseModel, Field
 
 
 TaskType = Literal[
+    "download_market_data",
     "generate_factor_candidates",
     "validate_market_data",
     "run_backtest",
@@ -21,6 +22,7 @@ TaskType = Literal[
     "compare_runs",
     "compare_combo_structures",
     "optimize_combo_ga",
+    "record_task",
 ]
 
 
@@ -148,12 +150,16 @@ class DataValidationResult(BaseModel):
 
 class BacktestResult(BaseModel):
     factor_id: str
-    execution_mode: Literal["proxy", "qlib", "unavailable"]
+    execution_mode: Literal["proxy", "local", "qlib", "unavailable"]
     metrics: dict[str, float | str]
     workflow_path: str
     factor_values_path: str | None = None
     strategy_returns_path: str | None = None
     benchmark_returns_path: str | None = None
+    requested_provider: str = "qlib"
+    resolved_provider: str = "proxy"
+    provider_message: str | None = None
+    diagnostics: dict[str, Any] = Field(default_factory=dict)
 
 
 class EvaluationResult(BaseModel):
@@ -164,6 +170,8 @@ class EvaluationResult(BaseModel):
     quantile_spread: float
     stability_flag: Literal["pass", "weak_pass", "reject"]
     reject_reason: str | None = None
+    evaluation_provider: Literal["alphalens", "fallback"] = "fallback"
+    provider_message: str | None = None
 
 
 class StressWindowResult(BaseModel):
@@ -227,6 +235,7 @@ class StrategyEvaluationResult(BaseModel):
     metrics: dict[str, float]
     benchmark_metrics: dict[str, float]
     summary: str
+    provider_message: str | None = None
 
 
 class StrategyCompositionResult(BaseModel):

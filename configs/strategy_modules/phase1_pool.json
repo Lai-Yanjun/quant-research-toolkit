@@ -1,0 +1,73 @@
+{
+  "module_pool": [
+    {
+      "factor_id": "phase1_alpha_reentry_core",
+      "hypothesis": "Core re-entry module for trend continuation pullbacks.",
+      "qlib_expression": "(Mean($close, 48) / Ref(Mean($close, 48), 1)) * (Mean($close, 12) / $close)",
+      "required_features": ["$close"],
+      "expected_direction": "positive",
+      "rebalance_frequency": "1h",
+      "strategy_type": "dynamic_exposure_overlay",
+      "notes": "Externalized phase1 module pool: re-entry core.",
+      "role": "alpha_reentry"
+    },
+    {
+      "factor_id": "phase1_vol_brake_wick",
+      "hypothesis": "Large wick-to-body moves often indicate micro-structure stress and should reduce risk.",
+      "qlib_expression": "Mean(($high - $low) / (Abs($close - $open) + 1e-9), 5)",
+      "required_features": ["$open", "$high", "$low", "$close"],
+      "expected_direction": "negative",
+      "rebalance_frequency": "1h",
+      "strategy_type": "dynamic_exposure_overlay",
+      "notes": "Externalized phase1 module pool: wick-based brake.",
+      "role": "vol_brake",
+      "signal_postprocess": {
+        "mode": "top_quantile_trigger",
+        "lookback": 60,
+        "quantile": 0.9,
+        "cooldown_bars": 12,
+        "exclude_current_bar": true,
+        "output_value": 1.0,
+        "inactive_value": 0.0
+      }
+    },
+    {
+      "factor_id": "phase1_volume_divergence_core",
+      "hypothesis": "Price rising on weakening volume can mark an exhausted attack phase.",
+      "qlib_expression": "(($close / Mean($close, 24)) - 1) * (1 - ($volume / (Mean($volume, 24) + 1e-9)))",
+      "required_features": ["$close", "$volume"],
+      "expected_direction": "negative",
+      "rebalance_frequency": "1h",
+      "strategy_type": "dynamic_exposure_overlay",
+      "notes": "Externalized phase1 module pool: price-volume divergence.",
+      "role": "alpha_misc",
+      "signal_postprocess": {
+        "mode": "top_quantile_trigger",
+        "lookback": 60,
+        "quantile": 0.9,
+        "cooldown_bars": 12,
+        "exclude_current_bar": true,
+        "output_value": 1.0,
+        "inactive_value": 0.0
+      }
+    }
+  ],
+  "combo_configs": [
+    {
+      "name": "volume_divergence_hysteresis",
+      "description": "Baseline legacy gate with hysteresis on a divergence challenger.",
+      "composition_mode": "legacy_gate",
+      "anchor_factor_id": "phase1_alpha_reentry_core",
+      "soft_gate_factor_ids": ["phase1_volume_divergence_core"],
+      "brake_factor_id": "phase1_vol_brake_wick",
+      "anchor_scale": 1.0,
+      "soft_floor": 0.25,
+      "brake_floor": 0.1,
+      "soft_power": 1.0,
+      "brake_power": 1.0,
+      "portfolio_floor": 0.0,
+      "portfolio_cap": 1.0,
+      "hysteresis_threshold": 0.1
+    }
+  ]
+}

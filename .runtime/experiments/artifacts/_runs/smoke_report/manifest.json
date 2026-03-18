@@ -1,0 +1,223 @@
+{
+  "run_id": "smoke_report",
+  "task_records": [
+    {
+      "entry_id": "generate_factor_candidates:10f0c4906237",
+      "task_type": "generate_factor_candidates",
+      "command": "generate-factor-candidates",
+      "inputs": {
+        "research_goal": "configs\\examples\\research_goal.trend_boll_rsi.json"
+      },
+      "status": "completed",
+      "summary": "生成 3 个候选因子，模式：template_fallback",
+      "artifact_paths": [
+        "C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.runtime\\experiments\\tasks\\smoke_report\\generate_factor_candidates\\factor_candidates.json"
+      ],
+      "payload": {
+        "generation_mode": "template_fallback",
+        "proposal_count": 3,
+        "roles": [
+          "alpha_trend",
+          "alpha_reentry",
+          "vol_brake"
+        ]
+      },
+      "updated_at": "2026-03-18T09:51:08.975838+00:00"
+    },
+    {
+      "entry_id": "validate_market_data:5ad9461c5a0f",
+      "task_type": "validate_market_data",
+      "command": "validate-market-data",
+      "inputs": {
+        "dataset_id": "sample"
+      },
+      "status": "completed",
+      "summary": "Market data validation status: passed",
+      "artifact_paths": [
+        "C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.runtime\\experiments\\tasks\\smoke_report\\validate_market_data\\validation_result.json"
+      ],
+      "payload": {
+        "dataset_id": "sample",
+        "schema_version": "market_data_v2",
+        "status": "passed",
+        "failed_checks": [],
+        "repair_hint": "data checks passed"
+      },
+      "updated_at": "2026-03-18T09:51:09.205719+00:00"
+    },
+    {
+      "entry_id": "run_backtest:b6efc641a6d5",
+      "task_type": "run_backtest",
+      "command": "run-backtest",
+      "inputs": {
+        "factor_id": "smoke_report_btc_trend_efficiency_24h",
+        "dataset_id": "sample",
+        "workflow_template": "configs\\qlib\\poc_workflow.yaml"
+      },
+      "status": "completed",
+      "summary": "Backtest for `smoke_report_btc_trend_efficiency_24h` completed with resolved provider `proxy`.",
+      "artifact_paths": [
+        "C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.runtime\\experiments\\tasks\\smoke_report\\run_backtest\\backtest_result.json",
+        "C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.runtime\\experiments\\tasks\\smoke_report\\run_backtest\\workflow.yaml",
+        "C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.runtime\\experiments\\tasks\\smoke_report\\run_backtest\\factor_values.csv",
+        "C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.runtime\\experiments\\tasks\\smoke_report\\run_backtest\\strategy_returns.csv",
+        "C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.runtime\\experiments\\tasks\\smoke_report\\run_backtest\\benchmark_returns.csv"
+      ],
+      "payload": {
+        "factor_id": "smoke_report_btc_trend_efficiency_24h",
+        "execution_mode": "proxy",
+        "metrics": {
+          "annual_return": -0.12572456291038736,
+          "baseline_annual_return": -0.267649610577652,
+          "max_drawdown": -0.11559621570372836,
+          "baseline_max_drawdown": -0.2341952938042855,
+          "sharpe": -1.2898005786168345,
+          "avg_exposure": 0.5584133456162576
+        },
+        "workflow_path": "C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.runtime\\experiments\\tasks\\smoke_report\\run_backtest\\workflow.yaml",
+        "factor_values_path": "C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.runtime\\experiments\\tasks\\smoke_report\\run_backtest\\factor_values.csv",
+        "strategy_returns_path": "C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.runtime\\experiments\\tasks\\smoke_report\\run_backtest\\strategy_returns.csv",
+        "benchmark_returns_path": "C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.runtime\\experiments\\tasks\\smoke_report\\run_backtest\\benchmark_returns.csv",
+        "requested_provider": "qlib",
+        "resolved_provider": "proxy",
+        "provider_message": "Falling back to proxy execution because Qlib is unavailable.",
+        "diagnostics": {
+          "provider_uri": "C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\data\\qlib",
+          "build_diagnostics": {
+            "expression_source": "qlib_expression",
+            "fallback_used": false
+          },
+          "qlib_probe": {
+            "status": "unavailable",
+            "message": "Qlib import or provider path is unavailable in the current environment."
+          }
+        }
+      },
+      "updated_at": "2026-03-18T09:51:09.488695+00:00"
+    },
+    {
+      "entry_id": "evaluate_factor:e20d8386bab5",
+      "task_type": "evaluate_factor",
+      "command": "evaluate-factor",
+      "inputs": {
+        "factor_id": "smoke_report_btc_trend_efficiency_24h",
+        "dataset_id": "sample"
+      },
+      "status": "failed",
+      "summary": "Factor `smoke_report_btc_trend_efficiency_24h` evaluation status: reject via fallback.",
+      "artifact_paths": [
+        "C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.runtime\\experiments\\tasks\\smoke_report\\evaluate_factor\\evaluation_result.json"
+      ],
+      "payload": {
+        "factor_id": "smoke_report_btc_trend_efficiency_24h",
+        "ic_mean": -0.005714285714285711,
+        "ic_ir": -0.013426106062458107,
+        "turnover": 0.28846153846153844,
+        "quantile_spread": 9.089444765753268e-05,
+        "stability_flag": "reject",
+        "reject_reason": "ALPHA_LOW_IC",
+        "evaluation_provider": "fallback",
+        "provider_message": "Index must be a MultiIndex"
+      },
+      "updated_at": "2026-03-18T09:56:09.063758+00:00"
+    },
+    {
+      "entry_id": "evaluate_strategy:e20d8386bab5",
+      "task_type": "evaluate_strategy",
+      "command": "evaluate-strategy",
+      "inputs": {
+        "factor_id": "smoke_report_btc_trend_efficiency_24h",
+        "dataset_id": "sample"
+      },
+      "status": "completed",
+      "summary": "Strategy evaluation for `smoke_report_btc_trend_efficiency_24h` used provider=quantstats; CAGR=-12.57%, Sharpe=-1.29, MaxDD=-11.56%.",
+      "artifact_paths": [
+        "C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.runtime\\experiments\\tasks\\smoke_report\\evaluate_strategy\\strategy_evaluation_result.json",
+        "C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.runtime\\experiments\\tasks\\smoke_report\\evaluate_strategy\\quantstats_report.html"
+      ],
+      "payload": {
+        "factor_id": "smoke_report_btc_trend_efficiency_24h",
+        "report_provider": "quantstats",
+        "report_path": "C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.runtime\\experiments\\tasks\\smoke_report\\evaluate_strategy\\quantstats_report.html",
+        "metrics": {
+          "cagr": -0.12572456291038492,
+          "sharpe": -1.2898005786168327,
+          "sortino": -1.7145064442441609,
+          "calmar": -1.0876183285499397,
+          "max_drawdown": -0.11559621570372614,
+          "volatility": 0.10026512219285048
+        },
+        "benchmark_metrics": {
+          "cagr": -0.26764961057764636,
+          "sharpe": -1.780867432606084,
+          "sortino": -2.3111500675028105,
+          "calmar": -1.1428479463866708,
+          "max_drawdown": -0.23419529380428172,
+          "volatility": 0.16700673860775364
+        },
+        "summary": "Strategy evaluation for `smoke_report_btc_trend_efficiency_24h` used provider=quantstats; CAGR=-12.57%, Sharpe=-1.29, MaxDD=-11.56%.",
+        "provider_message": null
+      },
+      "updated_at": "2026-03-18T09:56:14.643602+00:00"
+    },
+    {
+      "entry_id": "build_report:eeb300787bdf",
+      "task_type": "build_report",
+      "command": "build-report",
+      "inputs": {
+        "research_goal": "configs\\examples\\research_goal.trend_boll_rsi.json",
+        "dataset_id": "sample"
+      },
+      "status": "completed",
+      "summary": "Built session report.",
+      "artifact_paths": [
+        "C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.runtime\\experiments\\reports\\smoke_report\\report.md",
+        "C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.runtime\\experiments\\reports\\smoke_report\\report.json"
+      ],
+      "payload": {
+        "run_id": "smoke_report",
+        "title": "在单边趋势中通过布林带与RSI做动态仓位调节，目标是在风险更低的前提下优于简单买入持有",
+        "summary": "Executed 5 tasks in this run.",
+        "highlights": [
+          "Market data validation: passed.",
+          "Backtest used resolved provider `proxy`.",
+          "Factor verdict: reject.",
+          "Strategy evaluation provider: quantstats."
+        ],
+        "key_metrics": {
+          "resolved_provider": "proxy",
+          "execution_mode": "proxy",
+          "factor_verdict": "reject",
+          "strategy_cagr": -0.12572456291038492,
+          "strategy_sharpe": -1.2898005786168327,
+          "strategy_max_drawdown": -0.11559621570372614,
+          "strategy_provider": "quantstats"
+        },
+        "completed_tasks": [
+          "generate_factor_candidates",
+          "validate_market_data",
+          "run_backtest",
+          "evaluate_factor",
+          "evaluate_strategy"
+        ],
+        "artifact_paths": [
+          "C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.runtime\\experiments\\tasks\\smoke_report\\generate_factor_candidates\\factor_candidates.json",
+          "C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.runtime\\experiments\\tasks\\smoke_report\\validate_market_data\\validation_result.json",
+          "C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.runtime\\experiments\\tasks\\smoke_report\\run_backtest\\backtest_result.json",
+          "C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.runtime\\experiments\\tasks\\smoke_report\\run_backtest\\workflow.yaml",
+          "C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.runtime\\experiments\\tasks\\smoke_report\\run_backtest\\factor_values.csv",
+          "C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.runtime\\experiments\\tasks\\smoke_report\\run_backtest\\strategy_returns.csv",
+          "C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.runtime\\experiments\\tasks\\smoke_report\\run_backtest\\benchmark_returns.csv",
+          "C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.runtime\\experiments\\tasks\\smoke_report\\evaluate_factor\\evaluation_result.json",
+          "C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.runtime\\experiments\\tasks\\smoke_report\\evaluate_strategy\\strategy_evaluation_result.json",
+          "C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.runtime\\experiments\\tasks\\smoke_report\\evaluate_strategy\\quantstats_report.html"
+        ],
+        "notes": [
+          "This report is assembled from task-level artifacts.",
+          "Fallback providers are called out explicitly when they were used."
+        ]
+      },
+      "updated_at": "2026-03-18T09:56:14.660911+00:00"
+    }
+  ]
+}

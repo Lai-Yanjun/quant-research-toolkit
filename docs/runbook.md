@@ -25,6 +25,16 @@ LLM_MODEL=gemini-3-flash-preview
 LLM_API_KEY=你的GeminiKey
 ```
 
+## Qlib Runtime
+
+- 项目根目录下的 [`.conda-qlib`](C:\Users\11587\.codex\worktrees\073e\开发工作流0\.conda-qlib) 是为 `pyqlib` 准备的 Python 3.11 运行时。
+- 当系统默认 `python` 是 3.12+ 时，运行 [run_task.py](C:\Users\11587\.codex\worktrees\073e\开发工作流0\run_task.py) 会自动切换到这个兼容运行时。
+- 首次准备 Qlib provider 数据可执行：
+
+```bash
+.\.conda-qlib\python.exe scripts/bootstrap_qlib_data.py --target-dir data/qlib --interval 1d --region cn
+```
+
 ## 常用命令
 
 ### 生成候选因子

@@ -1,0 +1,18 @@
+{
+  "policy_name": "default_factor_validation",
+  "thresholds": {
+    "min_ic_mean": 0.02,
+    "min_icir": 0.5,
+    "max_abs_corr_with_selected": 0.7,
+    "max_signal_flip_rate": 0.35,
+    "stress_max_relative_drawdown_gap": -0.1,
+    "primary_horizon": 5,
+    "horizons": [1, 3, 5, 10]
+  },
+  "stress_windows": [
+    {"name": "covid_312", "start": "2020-02-15", "end": "2020-04-15"},
+    {"name": "may_2021_crash", "start": "2021-04-15", "end": "2021-07-31"},
+    {"name": "ftx_collapse", "start": "2022-11-01", "end": "2022-12-15"},
+    {"name": "etf_pullback_2024", "start": "2024-03-01", "end": "2024-08-31"}
+  ]
+}

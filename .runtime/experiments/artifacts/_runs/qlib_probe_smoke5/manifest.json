@@ -1,0 +1,79 @@
+{
+  "run_id": "qlib_probe_smoke5",
+  "task_records": [
+    {
+      "entry_id": "generate_factor_candidates:10f0c4906237",
+      "task_type": "generate_factor_candidates",
+      "command": "generate-factor-candidates",
+      "inputs": {
+        "research_goal": "configs\\examples\\research_goal.trend_boll_rsi.json"
+      },
+      "status": "completed",
+      "summary": "生成 3 个候选因子，模式：template_fallback",
+      "artifact_paths": [
+        "C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.runtime\\experiments\\tasks\\qlib_probe_smoke5\\generate_factor_candidates\\factor_candidates.json"
+      ],
+      "payload": {
+        "generation_mode": "template_fallback",
+        "proposal_count": 3,
+        "roles": [
+          "alpha_trend",
+          "alpha_reentry",
+          "vol_brake"
+        ]
+      },
+      "updated_at": "2026-03-18T10:48:47.527213+00:00"
+    },
+    {
+      "entry_id": "run_backtest:27d1df589513",
+      "task_type": "run_backtest",
+      "command": "run-backtest",
+      "inputs": {
+        "factor_id": "qlib_probe_smoke5_btc_trend_efficiency_24h",
+        "dataset_id": "sample",
+        "workflow_template": "configs\\qlib\\poc_workflow.yaml"
+      },
+      "status": "completed",
+      "summary": "Backtest for `qlib_probe_smoke5_btc_trend_efficiency_24h` completed with resolved provider `proxy`.",
+      "artifact_paths": [
+        "C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.runtime\\experiments\\tasks\\qlib_probe_smoke5\\run_backtest\\backtest_result.json",
+        "C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.runtime\\experiments\\tasks\\qlib_probe_smoke5\\run_backtest\\workflow.yaml",
+        "C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.runtime\\experiments\\tasks\\qlib_probe_smoke5\\run_backtest\\factor_values.csv",
+        "C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.runtime\\experiments\\tasks\\qlib_probe_smoke5\\run_backtest\\strategy_returns.csv",
+        "C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.runtime\\experiments\\tasks\\qlib_probe_smoke5\\run_backtest\\benchmark_returns.csv"
+      ],
+      "payload": {
+        "factor_id": "qlib_probe_smoke5_btc_trend_efficiency_24h",
+        "execution_mode": "proxy",
+        "metrics": {
+          "annual_return": -0.12572456291038736,
+          "baseline_annual_return": -0.267649610577652,
+          "max_drawdown": -0.11559621570372836,
+          "baseline_max_drawdown": -0.2341952938042855,
+          "sharpe": -1.2898005786168345,
+          "avg_exposure": 0.5584133456162576
+        },
+        "workflow_path": "C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.runtime\\experiments\\tasks\\qlib_probe_smoke5\\run_backtest\\workflow.yaml",
+        "factor_values_path": "C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.runtime\\experiments\\tasks\\qlib_probe_smoke5\\run_backtest\\factor_values.csv",
+        "strategy_returns_path": "C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.runtime\\experiments\\tasks\\qlib_probe_smoke5\\run_backtest\\strategy_returns.csv",
+        "benchmark_returns_path": "C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.runtime\\experiments\\tasks\\qlib_probe_smoke5\\run_backtest\\benchmark_returns.csv",
+        "requested_provider": "qlib",
+        "resolved_provider": "proxy",
+        "provider_message": "Qlib was invoked as an environment probe, but parsed Qlib outputs are not wired into this toolkit yet, so proxy returns remain the source of truth.",
+        "diagnostics": {
+          "provider_uri": "C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\data\\qlib",
+          "build_diagnostics": {
+            "expression_source": "qlib_expression",
+            "fallback_used": false
+          },
+          "qlib_probe": {
+            "status": "error",
+            "message": "[WinError 5] 拒绝访问。",
+            "traceback_tail": "packages\\joblib\\parallel.py\", line 1977, in __call__\n    n_jobs = self._initialize_backend()\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.conda-qlib\\Lib\\site-packages\\joblib\\parallel.py\", line 1379, in _initialize_backend\n    n_jobs = self._backend.configure(\n             ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.conda-qlib\\Lib\\site-packages\\joblib\\_parallel_backends.py\", line 594, in configure\n    self._pool = MemmappingPool(n_jobs, **memmapping_pool_kwargs)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.conda-qlib\\Lib\\site-packages\\joblib\\pool.py\", line 327, in __init__\n    super(MemmappingPool, self).__init__(**poolargs)\n  File \"C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.conda-qlib\\Lib\\site-packages\\joblib\\pool.py\", line 204, in __init__\n    super(PicklingPool, self).__init__(**poolargs)\n  File \"C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.conda-qlib\\Lib\\multiprocessing\\pool.py\", line 191, in __init__\n    self._setup_queues()\n  File \"C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.conda-qlib\\Lib\\site-packages\\joblib\\pool.py\", line 208, in _setup_queues\n    self._inqueue = CustomizablePicklingQueue(context, self._forward_reducers)\n                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.conda-qlib\\Lib\\site-packages\\joblib\\pool.py\", line 118, in __init__\n    self._reader, self._writer = context.Pipe(duplex=False)\n                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.conda-qlib\\Lib\\multiprocessing\\context.py\", line 63, in Pipe\n    return Pipe(duplex)\n           ^^^^^^^^^^^^\n  File \"C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.conda-qlib\\Lib\\multiprocessing\\connection.py\", line 575, in Pipe\n    h2 = _winapi.CreateFile(\n         ^^^^^^^^^^^^^^^^^^^\nPermissionError: [WinError 5] 拒绝访问。\n"
+          }
+        }
+      },
+      "updated_at": "2026-03-18T10:48:54.813697+00:00"
+    }
+  ]
+}

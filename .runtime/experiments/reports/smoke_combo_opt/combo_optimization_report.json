@@ -1,0 +1,201 @@
+{
+  "dataset_id": "sample",
+  "instrument": "ASSET01",
+  "combo_name": "volume_divergence_hysteresis",
+  "generations": 2,
+  "population_size": 4,
+  "best_fitness": -3.105801978869079,
+  "best_config": {
+    "name": "volume_divergence_hysteresis",
+    "description": "Baseline legacy gate with hysteresis on a divergence challenger.",
+    "composition_mode": "legacy_gate",
+    "anchor_factor_id": "phase1_alpha_reentry_core",
+    "soft_gate_factor_ids": [
+      "phase1_volume_divergence_core"
+    ],
+    "brake_factor_id": "phase1_vol_brake_wick",
+    "anchor_scale": 0.8424875068032547,
+    "soft_floor": 0.5080739284374338,
+    "brake_floor": 0.19919948804784476,
+    "soft_power": 1.0468770512708776,
+    "brake_power": 1.2572933588514694,
+    "portfolio_floor": 0.009418346245998471,
+    "portfolio_cap": 0.7649002924915582,
+    "hysteresis_threshold": 0.1,
+    "exposure_transform": {
+      "rolling_window": 60,
+      "min_periods": 20,
+      "center_exposure": 0.5,
+      "scale": 0.25,
+      "z_clip": 2.0,
+      "exposure_floor": 0.0,
+      "exposure_cap": 1.0
+    },
+    "beta_factor_id": null,
+    "reentry_factor_id": null,
+    "breakout_factor_id": null,
+    "divergence_factor_id": null,
+    "beta_bull_exposure": 0.5,
+    "beta_bear_exposure": 0.1,
+    "beta_fast_window": 50,
+    "beta_slow_window": 100,
+    "reentry_scale": 1.0,
+    "breakout_scale": 1.0,
+    "divergence_scale": 1.0,
+    "brake_scale": 1.0,
+    "reentry_trigger_threshold": 0.1,
+    "reentry_hold_bars": 6,
+    "ga_seed": 7
+  },
+  "metrics": {
+    "cagr": -0.0833130818185378,
+    "sharpe": -1.8430197799321675,
+    "sortino": -2.086679974440616,
+    "calmar": -1.1248627190724996,
+    "max_drawdown": -0.07406511070722765,
+    "volatility": 0.046601729821631875,
+    "avg_exposure": 0.16301452217844783,
+    "avg_turnover_per_bar": 0.02072835463940274,
+    "avg_turnover_per_day": 0.49748051134566573,
+    "upside_capture": 0.1682789283888739
+  },
+  "regime_metrics": {
+    "annual_return": -0.08803123855699091,
+    "baseline_annual_return": -0.267649610577652,
+    "max_drawdown": -0.07577317670363126,
+    "baseline_max_drawdown": -0.2341952938042855,
+    "sharpe": -1.91935147894034
+  },
+  "stress_penalty": 0.0,
+  "history": [
+    {
+      "generation": 0,
+      "best_fitness": -3.1162136183488887,
+      "best_config": {
+        "name": "volume_divergence_hysteresis",
+        "description": "Baseline legacy gate with hysteresis on a divergence challenger.",
+        "composition_mode": "legacy_gate",
+        "anchor_factor_id": "phase1_alpha_reentry_core",
+        "soft_gate_factor_ids": [
+          "phase1_volume_divergence_core"
+        ],
+        "brake_factor_id": "phase1_vol_brake_wick",
+        "anchor_scale": 0.7326078764324293,
+        "soft_floor": 0.5150810754292077,
+        "brake_floor": 0.14480464316583813,
+        "soft_power": 0.773106100028925,
+        "brake_power": 0.741350685694042,
+        "portfolio_floor": 0.046272273615290155,
+        "portfolio_cap": 0.9540315897800078,
+        "hysteresis_threshold": 0.1,
+        "exposure_transform": {
+          "rolling_window": 60,
+          "min_periods": 20,
+          "center_exposure": 0.5,
+          "scale": 0.25,
+          "z_clip": 2.0,
+          "exposure_floor": 0.0,
+          "exposure_cap": 1.0
+        },
+        "beta_factor_id": null,
+        "reentry_factor_id": null,
+        "breakout_factor_id": null,
+        "divergence_factor_id": null,
+        "beta_bull_exposure": 0.5,
+        "beta_bear_exposure": 0.1,
+        "beta_fast_window": 50,
+        "beta_slow_window": 100,
+        "reentry_scale": 1.0,
+        "breakout_scale": 1.0,
+        "divergence_scale": 1.0,
+        "brake_scale": 1.0,
+        "reentry_trigger_threshold": 0.1,
+        "reentry_hold_bars": 6
+      },
+      "metrics": {
+        "cagr": -0.07433599797292845,
+        "sharpe": -1.8868955515486043,
+        "sortino": -2.1201986538615385,
+        "calmar": -1.1144055328197955,
+        "max_drawdown": -0.06670462034124602,
+        "volatility": 0.040496213843888296,
+        "avg_exposure": 0.1396734686954246,
+        "avg_turnover_per_bar": 0.01449117255880041,
+        "avg_turnover_per_day": 0.34778814141120984,
+        "upside_capture": 0.14291594116865852
+      },
+      "regime_metrics": {
+        "annual_return": -0.07788950677673034,
+        "baseline_annual_return": -0.267649610577652,
+        "max_drawdown": -0.06668043456264594,
+        "baseline_max_drawdown": -0.2341952938042855,
+        "sharpe": -1.9369412846116305
+      }
+    },
+    {
+      "generation": 1,
+      "best_fitness": -3.105801978869079,
+      "best_config": {
+        "name": "volume_divergence_hysteresis",
+        "description": "Baseline legacy gate with hysteresis on a divergence challenger.",
+        "composition_mode": "legacy_gate",
+        "anchor_factor_id": "phase1_alpha_reentry_core",
+        "soft_gate_factor_ids": [
+          "phase1_volume_divergence_core"
+        ],
+        "brake_factor_id": "phase1_vol_brake_wick",
+        "anchor_scale": 0.8424875068032547,
+        "soft_floor": 0.5080739284374338,
+        "brake_floor": 0.19919948804784476,
+        "soft_power": 1.0468770512708776,
+        "brake_power": 1.2572933588514694,
+        "portfolio_floor": 0.009418346245998471,
+        "portfolio_cap": 0.7649002924915582,
+        "hysteresis_threshold": 0.1,
+        "exposure_transform": {
+          "rolling_window": 60,
+          "min_periods": 20,
+          "center_exposure": 0.5,
+          "scale": 0.25,
+          "z_clip": 2.0,
+          "exposure_floor": 0.0,
+          "exposure_cap": 1.0
+        },
+        "beta_factor_id": null,
+        "reentry_factor_id": null,
+        "breakout_factor_id": null,
+        "divergence_factor_id": null,
+        "beta_bull_exposure": 0.5,
+        "beta_bear_exposure": 0.1,
+        "beta_fast_window": 50,
+        "beta_slow_window": 100,
+        "reentry_scale": 1.0,
+        "breakout_scale": 1.0,
+        "divergence_scale": 1.0,
+        "brake_scale": 1.0,
+        "reentry_trigger_threshold": 0.1,
+        "reentry_hold_bars": 6
+      },
+      "metrics": {
+        "cagr": -0.0833130818185378,
+        "sharpe": -1.8430197799321675,
+        "sortino": -2.086679974440616,
+        "calmar": -1.1248627190724996,
+        "max_drawdown": -0.07406511070722765,
+        "volatility": 0.046601729821631875,
+        "avg_exposure": 0.16301452217844783,
+        "avg_turnover_per_bar": 0.02072835463940274,
+        "avg_turnover_per_day": 0.49748051134566573,
+        "upside_capture": 0.1682789283888739
+      },
+      "regime_metrics": {
+        "annual_return": -0.08803123855699091,
+        "baseline_annual_return": -0.267649610577652,
+        "max_drawdown": -0.07577317670363126,
+        "baseline_max_drawdown": -0.2341952938042855,
+        "sharpe": -1.91935147894034
+      }
+    }
+  ],
+  "summary": "GA searched 2 generations; best combo `volume_divergence_hysteresis` fitness=-3.1058."
+}

@@ -1,0 +1,23 @@
+{
+  "factor_id": "btc_okx_validation_report_smoke_overlay_strategy",
+  "report_provider": "fallback",
+  "report_path": null,
+  "metrics": {
+    "cagr": 0.9087027037573709,
+    "sharpe": 2.2441339941230822,
+    "sortino": 3.55112307017659,
+    "calmar": 8.392663378105027,
+    "max_drawdown": -0.10827346014234474,
+    "volatility": 0.3092584270606464
+  },
+  "benchmark_metrics": {
+    "cagr": 1.9366425788180264,
+    "sharpe": 2.186979712462327,
+    "sortino": 3.4605047054503517,
+    "calmar": 9.59560033276386,
+    "max_drawdown": -0.2018260985928545,
+    "volatility": 0.5656710295886341
+  },
+  "summary": "Strategy evaluation for `btc_okx_validation_report_smoke_overlay_strategy` used provider=fallback; CAGR=90.87%, Sharpe=2.24, MaxDD=-10.83%.",
+  "provider_message": "intraday returns use native fallback metrics; quantstats tearsheet is skipped"
+}

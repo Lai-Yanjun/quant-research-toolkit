@@ -1,0 +1,89 @@
+{
+  "dataset_id": "okx_btc_usdt_swap_1h_q1_2024",
+  "instrument": "BTC-USDT-SWAP",
+  "screening_scope": "regime",
+  "regime_name": "manual_bull_windows",
+  "regime_windows": [
+    {
+      "start": "2024-01-01",
+      "end": "2024-04-30"
+    },
+    {
+      "start": "2024-09-01",
+      "end": "2024-12-31"
+    },
+    {
+      "start": "2025-04-01",
+      "end": "2025-10-31"
+    }
+  ],
+  "regime_sample_ratio": 1.0,
+  "evaluated_factors": [
+    "btc_okx_validation_report_smoke_btc_regime_floor_72h",
+    "btc_okx_validation_report_smoke_btc_trend_efficiency_24h",
+    "btc_okx_validation_report_smoke_btc_pullback_reentry_48h",
+    "btc_okx_validation_report_smoke_btc_overheat_deviation_8h",
+    "btc_okx_validation_report_smoke_btc_vol_brake_6h24h"
+  ],
+  "whitelist": [
+    "btc_okx_validation_report_smoke_btc_regime_floor_72h",
+    "btc_okx_validation_report_smoke_btc_pullback_reentry_48h",
+    "btc_okx_validation_report_smoke_btc_overheat_deviation_8h"
+  ],
+  "selected_factors": [
+    "btc_okx_validation_report_smoke_btc_pullback_reentry_48h",
+    "btc_okx_validation_report_smoke_btc_regime_floor_72h"
+  ],
+  "factor_scores": {
+    "btc_okx_validation_report_smoke_btc_regime_floor_72h": -0.5760951701948019,
+    "btc_okx_validation_report_smoke_btc_trend_efficiency_24h": -19.075299060185817,
+    "btc_okx_validation_report_smoke_btc_pullback_reentry_48h": 8.726601721711981,
+    "btc_okx_validation_report_smoke_btc_overheat_deviation_8h": 5.792349159447173,
+    "btc_okx_validation_report_smoke_btc_vol_brake_6h24h": -16.18779042429125
+  },
+  "role_map": {
+    "btc_okx_validation_report_smoke_btc_regime_floor_72h": "beta_base",
+    "btc_okx_validation_report_smoke_btc_trend_efficiency_24h": "alpha_trend",
+    "btc_okx_validation_report_smoke_btc_pullback_reentry_48h": "alpha_reentry",
+    "btc_okx_validation_report_smoke_btc_overheat_deviation_8h": "alpha_overheat",
+    "btc_okx_validation_report_smoke_btc_vol_brake_6h24h": "vol_brake"
+  },
+  "orthogonality_matrix": {
+    "btc_okx_validation_report_smoke_btc_regime_floor_72h": {
+      "btc_okx_validation_report_smoke_btc_regime_floor_72h": 1.0,
+      "btc_okx_validation_report_smoke_btc_trend_efficiency_24h": 0.1679179133131394,
+      "btc_okx_validation_report_smoke_btc_pullback_reentry_48h": -0.04010073200595021,
+      "btc_okx_validation_report_smoke_btc_overheat_deviation_8h": -0.04730820093180897,
+      "btc_okx_validation_report_smoke_btc_vol_brake_6h24h": 0.017148374626630138
+    },
+    "btc_okx_validation_report_smoke_btc_trend_efficiency_24h": {
+      "btc_okx_validation_report_smoke_btc_regime_floor_72h": 0.16791791331313938,
+      "btc_okx_validation_report_smoke_btc_trend_efficiency_24h": 1.0,
+      "btc_okx_validation_report_smoke_btc_pullback_reentry_48h": -0.5346467864383501,
+      "btc_okx_validation_report_smoke_btc_overheat_deviation_8h": -0.4654130167313733,
+      "btc_okx_validation_report_smoke_btc_vol_brake_6h24h": 0.08146752102848345
+    },
+    "btc_okx_validation_report_smoke_btc_pullback_reentry_48h": {
+      "btc_okx_validation_report_smoke_btc_regime_floor_72h": -0.04010073200595021,
+      "btc_okx_validation_report_smoke_btc_trend_efficiency_24h": -0.5346467864383501,
+      "btc_okx_validation_report_smoke_btc_pullback_reentry_48h": 1.0,
+      "btc_okx_validation_report_smoke_btc_overheat_deviation_8h": 0.8374806919180394,
+      "btc_okx_validation_report_smoke_btc_vol_brake_6h24h": -0.07124743526527458
+    },
+    "btc_okx_validation_report_smoke_btc_overheat_deviation_8h": {
+      "btc_okx_validation_report_smoke_btc_regime_floor_72h": -0.04730820093180897,
+      "btc_okx_validation_report_smoke_btc_trend_efficiency_24h": -0.46541301673137325,
+      "btc_okx_validation_report_smoke_btc_pullback_reentry_48h": 0.8374806919180394,
+      "btc_okx_validation_report_smoke_btc_overheat_deviation_8h": 1.0,
+      "btc_okx_validation_report_smoke_btc_vol_brake_6h24h": -1.2889956026372798e-05
+    },
+    "btc_okx_validation_report_smoke_btc_vol_brake_6h24h": {
+      "btc_okx_validation_report_smoke_btc_regime_floor_72h": 0.017148374626630138,
+      "btc_okx_validation_report_smoke_btc_trend_efficiency_24h": 0.08146752102848344,
+      "btc_okx_validation_report_smoke_btc_pullback_reentry_48h": -0.07124743526527456,
+      "btc_okx_validation_report_smoke_btc_overheat_deviation_8h": -1.28899560263728e-05,
+      "btc_okx_validation_report_smoke_btc_vol_brake_6h24h": 1.0
+    }
+  },
+  "summary": "Evaluated 5 factors, whitelisted 3, selected 2 for composition."
+}

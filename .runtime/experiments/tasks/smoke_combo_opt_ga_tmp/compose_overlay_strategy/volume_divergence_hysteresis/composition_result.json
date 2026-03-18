@@ -1,0 +1,108 @@
+{
+  "dataset_id": "sample",
+  "instrument": "ASSET01",
+  "combo_name": "volume_divergence_hysteresis",
+  "combo_config": {
+    "name": "volume_divergence_hysteresis",
+    "description": "Baseline legacy gate with hysteresis on a divergence challenger.",
+    "composition_mode": "legacy_gate",
+    "anchor_factor_id": "phase1_alpha_reentry_core",
+    "soft_gate_factor_ids": [
+      "phase1_volume_divergence_core"
+    ],
+    "brake_factor_id": "phase1_vol_brake_wick",
+    "anchor_scale": 0.8424875068032547,
+    "soft_floor": 0.5080739284374338,
+    "brake_floor": 0.19919948804784476,
+    "soft_power": 1.0468770512708776,
+    "brake_power": 1.2572933588514694,
+    "portfolio_floor": 0.009418346245998471,
+    "portfolio_cap": 0.7649002924915582,
+    "hysteresis_threshold": 0.1,
+    "exposure_transform": {
+      "rolling_window": 60,
+      "min_periods": 20,
+      "center_exposure": 0.5,
+      "scale": 0.25,
+      "z_clip": 2.0,
+      "exposure_floor": 0.0,
+      "exposure_cap": 1.0
+    },
+    "beta_factor_id": null,
+    "reentry_factor_id": null,
+    "breakout_factor_id": null,
+    "divergence_factor_id": null,
+    "beta_bull_exposure": 0.5,
+    "beta_bear_exposure": 0.1,
+    "beta_fast_window": 50,
+    "beta_slow_window": 100,
+    "reentry_scale": 1.0,
+    "breakout_scale": 1.0,
+    "divergence_scale": 1.0,
+    "brake_scale": 1.0,
+    "reentry_trigger_threshold": 0.1,
+    "reentry_hold_bars": 6
+  },
+  "selected_factors": [
+    "phase1_alpha_reentry_core",
+    "phase1_volume_divergence_core",
+    "phase1_vol_brake_wick"
+  ],
+  "selected_roles": {
+    "phase1_alpha_reentry_core": "alpha_reentry",
+    "phase1_volume_divergence_core": "alpha_misc",
+    "phase1_vol_brake_wick": "vol_brake"
+  },
+  "weights": {
+    "phase1_alpha_reentry_core": 0.8424875068032547,
+    "phase1_volume_divergence_core": 1.0
+  },
+  "exposure_path": "C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.runtime\\experiments\\tasks\\smoke_combo_opt_ga_tmp\\compose_overlay_strategy\\volume_divergence_hysteresis\\combined_exposure.csv",
+  "strategy_returns_path": "C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.runtime\\experiments\\tasks\\smoke_combo_opt_ga_tmp\\compose_overlay_strategy\\volume_divergence_hysteresis\\strategy_returns.csv",
+  "benchmark_returns_path": "C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.runtime\\experiments\\tasks\\smoke_combo_opt_ga_tmp\\compose_overlay_strategy\\volume_divergence_hysteresis\\benchmark_returns.csv",
+  "metrics": {
+    "cagr": -0.0833130818185378,
+    "sharpe": -1.8430197799321675,
+    "sortino": -2.086679974440616,
+    "calmar": -1.1248627190724996,
+    "max_drawdown": -0.07406511070722765,
+    "volatility": 0.046601729821631875,
+    "avg_exposure": 0.16301452217844783,
+    "avg_turnover_per_bar": 0.02072835463940274,
+    "avg_turnover_per_day": 0.49748051134566573,
+    "upside_capture": 0.1682789283888739
+  },
+  "regime_metrics": {
+    "annual_return": -0.08803123855699091,
+    "baseline_annual_return": -0.267649610577652,
+    "max_drawdown": -0.07577317670363126,
+    "baseline_max_drawdown": -0.2341952938042855,
+    "sharpe": -1.91935147894034
+  },
+  "benchmark_metrics": {
+    "cagr": -0.267649610577652,
+    "sharpe": -1.7808674326060818,
+    "sortino": -2.3111500675028074,
+    "calmar": -1.1428479463866765,
+    "max_drawdown": -0.2341952938042855,
+    "volatility": 0.16700673860775425
+  },
+  "orthogonality_matrix": {
+    "phase1_alpha_reentry_core": {
+      "phase1_alpha_reentry_core": 1.0,
+      "phase1_volume_divergence_core": 0.031249318252893114,
+      "phase1_vol_brake_wick": 0.33210115347167957
+    },
+    "phase1_volume_divergence_core": {
+      "phase1_alpha_reentry_core": 0.03124931825289311,
+      "phase1_volume_divergence_core": 1.0,
+      "phase1_vol_brake_wick": 0.3420742055385855
+    },
+    "phase1_vol_brake_wick": {
+      "phase1_alpha_reentry_core": 0.3321011534716796,
+      "phase1_volume_divergence_core": 0.3420742055385854,
+      "phase1_vol_brake_wick": 1.0
+    }
+  },
+  "summary": "Combo volume_divergence_hysteresis generated using 3 modules; CAGR=-8.33%, MaxDD=-7.41%."
+}

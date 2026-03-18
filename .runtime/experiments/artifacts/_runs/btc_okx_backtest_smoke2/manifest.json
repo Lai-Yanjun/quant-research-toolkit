@@ -1,0 +1,76 @@
+{
+  "run_id": "btc_okx_backtest_smoke2",
+  "task_records": [
+    {
+      "entry_id": "generate_factor_candidates:caad75cdf14e",
+      "task_type": "generate_factor_candidates",
+      "command": "generate-factor-candidates",
+      "inputs": {
+        "research_goal": "configs\\examples\\research_goal.btc_alpha_beta_overlay_1h.json"
+      },
+      "status": "completed",
+      "summary": "生成 5 个候选因子，模式：template_fallback",
+      "artifact_paths": [
+        "C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.runtime\\experiments\\tasks\\btc_okx_backtest_smoke2\\generate_factor_candidates\\factor_candidates.json"
+      ],
+      "payload": {
+        "generation_mode": "template_fallback",
+        "proposal_count": 5,
+        "roles": [
+          "beta_base",
+          "alpha_trend",
+          "alpha_reentry",
+          "alpha_overheat",
+          "vol_brake"
+        ]
+      },
+      "updated_at": "2026-03-18T14:09:17.303020+00:00"
+    },
+    {
+      "entry_id": "run_backtest:c18880d1755a",
+      "task_type": "run_backtest",
+      "command": "run-backtest",
+      "inputs": {
+        "factor_id": "btc_okx_backtest_smoke2_btc_regime_floor_72h",
+        "dataset_id": "okx_btc_usdt_swap_1h_q1_2024",
+        "workflow_template": "configs\\qlib\\poc_workflow.yaml"
+      },
+      "status": "completed",
+      "summary": "Backtest for `btc_okx_backtest_smoke2_btc_regime_floor_72h` completed with resolved provider `local`.",
+      "artifact_paths": [
+        "C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.runtime\\experiments\\tasks\\btc_okx_backtest_smoke2\\run_backtest\\backtest_result.json",
+        "C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.runtime\\experiments\\tasks\\btc_okx_backtest_smoke2\\run_backtest\\workflow.yaml",
+        "C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.runtime\\experiments\\tasks\\btc_okx_backtest_smoke2\\run_backtest\\factor_values.csv",
+        "C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.runtime\\experiments\\tasks\\btc_okx_backtest_smoke2\\run_backtest\\strategy_returns.csv",
+        "C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.runtime\\experiments\\tasks\\btc_okx_backtest_smoke2\\run_backtest\\benchmark_returns.csv"
+      ],
+      "payload": {
+        "factor_id": "btc_okx_backtest_smoke2_btc_regime_floor_72h",
+        "execution_mode": "local",
+        "metrics": {
+          "annual_return": 1.495709781621922,
+          "baseline_annual_return": 1.9366425788180264,
+          "max_drawdown": -0.1108657050260281,
+          "baseline_max_drawdown": -0.2018260985928545,
+          "sharpe": 2.8580139777152676,
+          "avg_exposure": 0.46735514827497976
+        },
+        "workflow_path": "C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.runtime\\experiments\\tasks\\btc_okx_backtest_smoke2\\run_backtest\\workflow.yaml",
+        "factor_values_path": "C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.runtime\\experiments\\tasks\\btc_okx_backtest_smoke2\\run_backtest\\factor_values.csv",
+        "strategy_returns_path": "C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.runtime\\experiments\\tasks\\btc_okx_backtest_smoke2\\run_backtest\\strategy_returns.csv",
+        "benchmark_returns_path": "C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.runtime\\experiments\\tasks\\btc_okx_backtest_smoke2\\run_backtest\\benchmark_returns.csv",
+        "requested_provider": "local_single_asset",
+        "resolved_provider": "local",
+        "provider_message": "Single-asset market data uses the local signal-driven backtest path. Qlib is not invoked for BTC/crypto intraday runs.",
+        "diagnostics": {
+          "provider_uri": "C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\data\\qlib",
+          "build_diagnostics": {
+            "expression_source": "qlib_expression",
+            "fallback_used": false
+          }
+        }
+      },
+      "updated_at": "2026-03-18T14:09:17.405383+00:00"
+    }
+  ]
+}

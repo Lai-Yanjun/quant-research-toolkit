@@ -23,16 +23,32 @@ class Settings:
         default_workspace = Path(__file__).resolve().parents[2]
         _load_dotenv_file(default_workspace / ".env")
         workspace_dir = Path(os.getenv("QUANTLAB_WORKSPACE_DIR", str(default_workspace)))
+        runtime_root = workspace_dir / ".runtime"
+        data_dir = _pick_writable_dir(
+            Path(os.getenv("QUANTLAB_DATA_DIR", workspace_dir / "data")),
+            runtime_root / "data",
+        )
+        experiments_dir = _pick_writable_dir(
+            Path(os.getenv("QUANTLAB_EXPERIMENTS_DIR", workspace_dir / "experiments")),
+            runtime_root / "experiments",
+        )
+        models_dir = _pick_writable_dir(
+            Path(os.getenv("QUANTLAB_MODELS_DIR", workspace_dir / "models")),
+            runtime_root / "models",
+        )
+        logs_dir = _pick_writable_dir(
+            Path(os.getenv("QUANTLAB_LOGS_DIR", workspace_dir / "logs")),
+            runtime_root / "logs",
+        )
+        mlflow_tracking_uri = os.getenv("MLFLOW_TRACKING_URI") or (experiments_dir / "mlruns").resolve().as_uri()
         return cls(
             workspace_dir=workspace_dir,
-            data_dir=Path(os.getenv("QUANTLAB_DATA_DIR", workspace_dir / "data")),
-            experiments_dir=Path(
-                os.getenv("QUANTLAB_EXPERIMENTS_DIR", workspace_dir / "experiments")
-            ),
-            models_dir=Path(os.getenv("QUANTLAB_MODELS_DIR", workspace_dir / "models")),
-            logs_dir=Path(os.getenv("QUANTLAB_LOGS_DIR", workspace_dir / "logs")),
+            data_dir=data_dir,
+            experiments_dir=experiments_dir,
+            models_dir=models_dir,
+            logs_dir=logs_dir,
             qlib_provider_uri=os.getenv("QLIB_PROVIDER_URI", str(workspace_dir / "data" / "qlib")),
-            mlflow_tracking_uri=os.getenv("MLFLOW_TRACKING_URI", "http://localhost:5000"),
+            mlflow_tracking_uri=mlflow_tracking_uri,
             llm_provider=os.getenv("LLM_PROVIDER", "unset"),
             llm_model=os.getenv("LLM_MODEL", "gemini-2.5-flash"),
             llm_api_key=os.getenv("LLM_API_KEY", ""),
@@ -62,3 +78,16 @@ def _load_dotenv_file(dotenv_path: Path) -> None:
         key = key.strip()
         value = value.strip().strip("'").strip('"')
         os.environ.setdefault(key, value)
+
+
+def _pick_writable_dir(preferred: Path, fallback: Path) -> Path:
+    for candidate in (preferred, fallback):
+        try:
+            candidate.mkdir(parents=True, exist_ok=True)
+            probe = candidate / ".write_probe"
+            probe.write_text("ok", encoding="utf-8")
+            probe.unlink()
+            return candidate
+        except OSError:
+            continue
+    return fallback

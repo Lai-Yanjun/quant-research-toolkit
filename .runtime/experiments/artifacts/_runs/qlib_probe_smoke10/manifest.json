@@ -1,0 +1,28 @@
+{
+  "run_id": "qlib_probe_smoke10",
+  "task_records": [
+    {
+      "entry_id": "generate_factor_candidates:10f0c4906237",
+      "task_type": "generate_factor_candidates",
+      "command": "generate-factor-candidates",
+      "inputs": {
+        "research_goal": "configs\\examples\\research_goal.trend_boll_rsi.json"
+      },
+      "status": "completed",
+      "summary": "生成 3 个候选因子，模式：template_fallback",
+      "artifact_paths": [
+        "C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.runtime\\experiments\\tasks\\qlib_probe_smoke10\\generate_factor_candidates\\factor_candidates.json"
+      ],
+      "payload": {
+        "generation_mode": "template_fallback",
+        "proposal_count": 3,
+        "roles": [
+          "alpha_trend",
+          "alpha_reentry",
+          "vol_brake"
+        ]
+      },
+      "updated_at": "2026-03-18T12:25:17.697148+00:00"
+    }
+  ]
+}

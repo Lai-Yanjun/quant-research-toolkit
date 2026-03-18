@@ -1,0 +1,48 @@
+{
+  "dataset_id": "okx_btc_usdt_swap_1h_funding_q1_2024",
+  "instrument": "BTC-USDT-SWAP",
+  "combo_name": null,
+  "combo_config": {},
+  "selected_factors": [
+    "btc_okx_cost_validation_smoke_btc_regime_floor_72h"
+  ],
+  "selected_roles": {
+    "btc_okx_cost_validation_smoke_btc_regime_floor_72h": "beta_base"
+  },
+  "weights": {
+    "btc_okx_cost_validation_smoke_btc_regime_floor_72h": 1.0
+  },
+  "exposure_path": "C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.runtime\\experiments\\tasks\\btc_okx_cost_validation_smoke\\compose_overlay_strategy\\combined_exposure.csv",
+  "strategy_returns_path": "C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.runtime\\experiments\\tasks\\btc_okx_cost_validation_smoke\\compose_overlay_strategy\\strategy_returns.csv",
+  "benchmark_returns_path": "C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.runtime\\experiments\\tasks\\btc_okx_cost_validation_smoke\\compose_overlay_strategy\\benchmark_returns.csv",
+  "metrics": {
+    "cagr": 2.189074142034321,
+    "sharpe": 3.6566146132567265,
+    "sortino": 6.135818919913467,
+    "calmar": 22.227840440732717,
+    "max_drawdown": -0.09848343782524294,
+    "volatility": 0.33206632821096993,
+    "avg_exposure": 0.46429086579538975,
+    "avg_turnover_per_bar": 0.008832889782141492,
+    "avg_turnover_per_day": 0.2119893547713958,
+    "upside_capture": 0.47135680753695214,
+    "total_trading_cost": 0.011747425157655374,
+    "total_funding_cost": 0.0,
+    "avg_turnover": 0.009064371263622974
+  },
+  "regime_metrics": {},
+  "benchmark_metrics": {
+    "cagr": 3.257893891225873,
+    "sharpe": 2.81081083231658,
+    "sortino": 4.456824210777652,
+    "calmar": 16.777438854429583,
+    "max_drawdown": -0.19418302873836568,
+    "volatility": 0.5738679646375288
+  },
+  "orthogonality_matrix": {
+    "btc_okx_cost_validation_smoke_btc_regime_floor_72h": {
+      "btc_okx_cost_validation_smoke_btc_regime_floor_72h": 1.0
+    }
+  },
+  "summary": "Overlay strategy generated using 1 modules; CAGR=218.91%, MaxDD=-9.85%."
+}

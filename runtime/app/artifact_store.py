@@ -25,3 +25,11 @@ class ArtifactStore:
         path = self.experiments_dir / "artifacts" / run_id
         path.mkdir(parents=True, exist_ok=True)
         return path
+
+    def run_dir(self, run_id: str) -> Path:
+        path = self.experiments_dir / "artifacts" / "_runs" / run_id
+        path.mkdir(parents=True, exist_ok=True)
+        return path
+
+    def manifest_path(self, run_id: str) -> Path:
+        return self.run_dir(run_id) / "manifest.json"

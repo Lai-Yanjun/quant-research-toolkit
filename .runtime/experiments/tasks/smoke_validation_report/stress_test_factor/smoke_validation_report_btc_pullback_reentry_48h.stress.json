@@ -1,0 +1,51 @@
+{
+  "factor_id": "smoke_validation_report_btc_pullback_reentry_48h",
+  "dataset_id": "sample",
+  "instrument": "ASSET01",
+  "stress_windows": [
+    {
+      "name": "covid_312",
+      "start": "2020-02-15",
+      "end": "2020-04-15",
+      "sample_count": 0,
+      "factor_ic_by_horizon": {},
+      "strategy_return": 0.0,
+      "benchmark_return": 0.0,
+      "strategy_max_drawdown": 0.0,
+      "benchmark_max_drawdown": 0.0
+    },
+    {
+      "name": "may_2021_crash",
+      "start": "2021-04-15",
+      "end": "2021-07-31",
+      "sample_count": 0,
+      "factor_ic_by_horizon": {},
+      "strategy_return": 0.0,
+      "benchmark_return": 0.0,
+      "strategy_max_drawdown": 0.0,
+      "benchmark_max_drawdown": 0.0
+    },
+    {
+      "name": "ftx_collapse",
+      "start": "2022-11-01",
+      "end": "2022-12-15",
+      "sample_count": 0,
+      "factor_ic_by_horizon": {},
+      "strategy_return": 0.0,
+      "benchmark_return": 0.0,
+      "strategy_max_drawdown": 0.0,
+      "benchmark_max_drawdown": 0.0
+    },
+    {
+      "name": "etf_pullback_2024",
+      "start": "2024-03-01",
+      "end": "2024-08-31",
+      "sample_count": 0,
+      "factor_ic_by_horizon": {},
+      "strategy_return": 0.0,
+      "benchmark_return": 0.0,
+      "strategy_max_drawdown": 0.0,
+      "benchmark_max_drawdown": 0.0
+    }
+  ]
+}

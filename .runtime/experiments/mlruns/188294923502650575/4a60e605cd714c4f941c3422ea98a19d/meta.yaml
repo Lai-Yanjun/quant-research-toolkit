@@ -1,0 +1,14 @@
+artifact_uri: file:///C:/Users/11587/.codex/worktrees/073e/%E5%BC%80%E5%8F%91%E5%B7%A5%E4%BD%9C%E6%B5%810/.runtime/experiments/mlruns/188294923502650575/4a60e605cd714c4f941c3422ea98a19d/artifacts
+end_time: 1773846120504
+entry_point_name: ''
+experiment_id: '188294923502650575'
+lifecycle_stage: active
+run_id: 4a60e605cd714c4f941c3422ea98a19d
+run_name: btc_okx_cost_report_smoke:build_report
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1773846120363
+status: 3
+tags: []
+user_id: '11587'

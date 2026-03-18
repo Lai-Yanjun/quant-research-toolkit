@@ -1,0 +1,49 @@
+{
+  "dataset_id": "sample",
+  "instrument": "ASSET01",
+  "screening_scope": "full_sample",
+  "regime_name": null,
+  "regime_windows": [],
+  "regime_sample_ratio": 0.0,
+  "evaluated_factors": [
+    "smoke_validation_report_btc_trend_efficiency_24h",
+    "smoke_validation_report_btc_pullback_reentry_48h",
+    "smoke_validation_report_btc_vol_brake_6h24h"
+  ],
+  "whitelist": [
+    "smoke_validation_report_btc_pullback_reentry_48h",
+    "smoke_validation_report_btc_vol_brake_6h24h"
+  ],
+  "selected_factors": [
+    "smoke_validation_report_btc_pullback_reentry_48h",
+    "smoke_validation_report_btc_vol_brake_6h24h"
+  ],
+  "factor_scores": {
+    "smoke_validation_report_btc_trend_efficiency_24h": -4.002385260285532,
+    "smoke_validation_report_btc_pullback_reentry_48h": -7.0940840773065545,
+    "smoke_validation_report_btc_vol_brake_6h24h": -13.4722897477972
+  },
+  "role_map": {
+    "smoke_validation_report_btc_trend_efficiency_24h": "alpha_trend",
+    "smoke_validation_report_btc_pullback_reentry_48h": "alpha_reentry",
+    "smoke_validation_report_btc_vol_brake_6h24h": "vol_brake"
+  },
+  "orthogonality_matrix": {
+    "smoke_validation_report_btc_trend_efficiency_24h": {
+      "smoke_validation_report_btc_trend_efficiency_24h": 1.0,
+      "smoke_validation_report_btc_pullback_reentry_48h": -0.5737928526654182,
+      "smoke_validation_report_btc_vol_brake_6h24h": 0.041474228408928566
+    },
+    "smoke_validation_report_btc_pullback_reentry_48h": {
+      "smoke_validation_report_btc_trend_efficiency_24h": -0.5737928526654182,
+      "smoke_validation_report_btc_pullback_reentry_48h": 1.0,
+      "smoke_validation_report_btc_vol_brake_6h24h": -0.28318151594754354
+    },
+    "smoke_validation_report_btc_vol_brake_6h24h": {
+      "smoke_validation_report_btc_trend_efficiency_24h": 0.041474228408928566,
+      "smoke_validation_report_btc_pullback_reentry_48h": -0.28318151594754354,
+      "smoke_validation_report_btc_vol_brake_6h24h": 1.0
+    }
+  },
+  "summary": "Evaluated 3 factors, whitelisted 2, selected 2 for composition."
+}

@@ -1,0 +1,23 @@
+{
+  "factor_id": "btc_okx_recent_cost_report_btc_regime_floor_72h",
+  "report_provider": "fallback",
+  "report_path": null,
+  "metrics": {
+    "cagr": 0.18177035771886452,
+    "sharpe": 0.6387383733408112,
+    "sortino": 0.9627529339901708,
+    "calmar": 0.30066471371958303,
+    "max_drawdown": -0.6045616576356674,
+    "volatility": 0.3669778871408859
+  },
+  "benchmark_metrics": {
+    "cagr": 0.44627147407549694,
+    "sharpe": 0.9033367669994908,
+    "sortino": 1.3868966166228722,
+    "calmar": 0.5780223857432852,
+    "max_drawdown": -0.7720660740528787,
+    "volatility": 0.6272574357059628
+  },
+  "summary": "Strategy evaluation for `btc_okx_recent_cost_report_btc_regime_floor_72h` used provider=fallback; CAGR=18.18%, Sharpe=0.64, MaxDD=-60.46%.",
+  "provider_message": "intraday returns use native fallback metrics; quantstats tearsheet is skipped"
+}

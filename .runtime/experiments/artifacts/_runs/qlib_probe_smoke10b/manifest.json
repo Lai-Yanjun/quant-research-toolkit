@@ -1,0 +1,79 @@
+{
+  "run_id": "qlib_probe_smoke10b",
+  "task_records": [
+    {
+      "entry_id": "generate_factor_candidates:10f0c4906237",
+      "task_type": "generate_factor_candidates",
+      "command": "generate-factor-candidates",
+      "inputs": {
+        "research_goal": "configs\\examples\\research_goal.trend_boll_rsi.json"
+      },
+      "status": "completed",
+      "summary": "生成 3 个候选因子，模式：template_fallback",
+      "artifact_paths": [
+        "C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.runtime\\experiments\\tasks\\qlib_probe_smoke10b\\generate_factor_candidates\\factor_candidates.json"
+      ],
+      "payload": {
+        "generation_mode": "template_fallback",
+        "proposal_count": 3,
+        "roles": [
+          "alpha_trend",
+          "alpha_reentry",
+          "vol_brake"
+        ]
+      },
+      "updated_at": "2026-03-18T12:31:16.014370+00:00"
+    },
+    {
+      "entry_id": "run_backtest:72cf30e8aa2a",
+      "task_type": "run_backtest",
+      "command": "run-backtest",
+      "inputs": {
+        "factor_id": "qlib_probe_smoke10b_btc_trend_efficiency_24h",
+        "dataset_id": "sample",
+        "workflow_template": "configs\\qlib\\poc_workflow.yaml"
+      },
+      "status": "completed",
+      "summary": "Backtest for `qlib_probe_smoke10b_btc_trend_efficiency_24h` completed with resolved provider `proxy`.",
+      "artifact_paths": [
+        "C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.runtime\\experiments\\tasks\\qlib_probe_smoke10b\\run_backtest\\backtest_result.json",
+        "C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.runtime\\experiments\\tasks\\qlib_probe_smoke10b\\run_backtest\\workflow.yaml",
+        "C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.runtime\\experiments\\tasks\\qlib_probe_smoke10b\\run_backtest\\factor_values.csv",
+        "C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.runtime\\experiments\\tasks\\qlib_probe_smoke10b\\run_backtest\\strategy_returns.csv",
+        "C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.runtime\\experiments\\tasks\\qlib_probe_smoke10b\\run_backtest\\benchmark_returns.csv"
+      ],
+      "payload": {
+        "factor_id": "qlib_probe_smoke10b_btc_trend_efficiency_24h",
+        "execution_mode": "proxy",
+        "metrics": {
+          "annual_return": -0.12572456291038736,
+          "baseline_annual_return": -0.267649610577652,
+          "max_drawdown": -0.11559621570372836,
+          "baseline_max_drawdown": -0.2341952938042855,
+          "sharpe": -1.2898005786168345,
+          "avg_exposure": 0.5584133456162576
+        },
+        "workflow_path": "C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.runtime\\experiments\\tasks\\qlib_probe_smoke10b\\run_backtest\\workflow.yaml",
+        "factor_values_path": "C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.runtime\\experiments\\tasks\\qlib_probe_smoke10b\\run_backtest\\factor_values.csv",
+        "strategy_returns_path": "C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.runtime\\experiments\\tasks\\qlib_probe_smoke10b\\run_backtest\\strategy_returns.csv",
+        "benchmark_returns_path": "C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.runtime\\experiments\\tasks\\qlib_probe_smoke10b\\run_backtest\\benchmark_returns.csv",
+        "requested_provider": "qlib",
+        "resolved_provider": "proxy",
+        "provider_message": "Qlib was invoked as an environment probe, but parsed Qlib outputs are not wired into this toolkit yet, so proxy returns remain the source of truth.",
+        "diagnostics": {
+          "provider_uri": "C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\data\\qlib",
+          "build_diagnostics": {
+            "expression_source": "qlib_expression",
+            "fallback_used": false
+          },
+          "qlib_probe": {
+            "status": "error",
+            "message": "No module named 'qlib.contrib.strategy.strategy'",
+            "traceback_tail": "in _generate\n    portfolio_metric_dict, indicator_dict = normal_backtest(\n                                            ^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.conda-qlib\\Lib\\site-packages\\qlib\\backtest\\__init__.py\", line 266, in backtest\n    trade_strategy, trade_executor = get_strategy_executor(\n                                     ^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.conda-qlib\\Lib\\site-packages\\qlib\\backtest\\__init__.py\", line 209, in get_strategy_executor\n    trade_strategy = init_instance_by_config(strategy, accept_types=BaseStrategy)\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.conda-qlib\\Lib\\site-packages\\qlib\\utils\\mod.py\", line 177, in init_instance_by_config\n    klass, cls_kwargs = get_callable_kwargs(config, default_module=default_module)\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.conda-qlib\\Lib\\site-packages\\qlib\\utils\\mod.py\", line 100, in get_callable_kwargs\n    module = get_module_by_module_path(m_path)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.conda-qlib\\Lib\\site-packages\\qlib\\utils\\mod.py\", line 45, in get_module_by_module_path\n    module = importlib.import_module(module_path)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.conda-qlib\\Lib\\importlib\\__init__.py\", line 126, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen importlib._bootstrap>\", line 1204, in _gcd_import\n  File \"<frozen importlib._bootstrap>\", line 1176, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1140, in _find_and_load_unlocked\nModuleNotFoundError: No module named 'qlib.contrib.strategy.strategy'\n"
+          }
+        }
+      },
+      "updated_at": "2026-03-18T12:41:13.526964+00:00"
+    }
+  ]
+}

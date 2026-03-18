@@ -1,0 +1,37 @@
+{
+  "factor_id": "btc_okx_recent_cost_report_btc_regime_floor_72h",
+  "execution_mode": "local",
+  "metrics": {
+    "annual_return": 0.18177035771884298,
+    "baseline_annual_return": 0.4462714740752025,
+    "max_drawdown": -0.6045616576356724,
+    "baseline_max_drawdown": -0.7720660740529288,
+    "sharpe": 0.6387383733408142,
+    "avg_exposure": 0.4999684065210192
+  },
+  "workflow_path": "C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.runtime\\experiments\\tasks\\btc_okx_recent_cost_report\\run_backtest\\workflow.yaml",
+  "factor_values_path": "C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.runtime\\experiments\\tasks\\btc_okx_recent_cost_report\\run_backtest\\factor_values.csv",
+  "strategy_returns_path": "C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.runtime\\experiments\\tasks\\btc_okx_recent_cost_report\\run_backtest\\strategy_returns.csv",
+  "benchmark_returns_path": "C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\.runtime\\experiments\\tasks\\btc_okx_recent_cost_report\\run_backtest\\benchmark_returns.csv",
+  "requested_provider": "local_single_asset",
+  "resolved_provider": "local",
+  "provider_message": "Single-asset market data uses the local signal-driven backtest path. Qlib is not invoked for BTC/crypto intraday runs.",
+  "diagnostics": {
+    "provider_uri": "C:\\Users\\11587\\.codex\\worktrees\\073e\\开发工作流0\\data\\qlib",
+    "build_diagnostics": {
+      "expression_source": "qlib_expression",
+      "fallback_used": false
+    },
+    "cost_diagnostics": {
+      "avg_exposure": 0.4999684065210192,
+      "avg_turnover": 0.012079034509367457,
+      "total_turnover": 662.2330669760709,
+      "total_trading_cost": 0.3973398401856425,
+      "total_funding_cost": 0.0011735914348863607,
+      "fee_side": "taker",
+      "default_taker_fee_rate": 0.0005,
+      "default_maker_fee_rate": 0.0002,
+      "default_slippage_bps": 1.0
+    }
+  }
+}

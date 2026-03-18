@@ -1,0 +1,21 @@
+{
+  "highlights": [
+    "Primary factor verdict: pass.",
+    "Evaluated 5 factors, whitelisted 3, selected 2 for composition.",
+    "Stress-tested `btc_okx_validation_report_smoke_btc_pullback_reentry_48h` across 4 windows; relative underperformance windows: 1.",
+    "Overlay strategy generated using 2 modules; CAGR=90.87%, MaxDD=-10.83%."
+  ],
+  "key_metrics": {
+    "factor_id": "btc_okx_validation_report_smoke_btc_pullback_reentry_48h",
+    "verdict": "pass",
+    "screening_scope": "regime",
+    "whitelist_count": 3,
+    "selected_count": 2,
+    "combo_cagr": 0.9087027037573709,
+    "combo_max_drawdown": -0.10827346014234474
+  },
+  "selected_factors": [
+    "btc_okx_validation_report_smoke_btc_pullback_reentry_48h",
+    "btc_okx_validation_report_smoke_btc_regime_floor_72h"
+  ]
+}

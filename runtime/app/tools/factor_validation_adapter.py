@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 from dataclasses import dataclass
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -10,12 +11,13 @@ from app.artifact_store import ArtifactStore
 from app.contracts import (
     FactorPoolScreenResult,
     FactorProposal,
-    ResearchGoal,
     FactorValidationResult,
+    ResearchGoal,
     RegimeWindow,
     StressWindowResult,
     TaskResult,
 )
+from app.crypto_execution import compute_single_asset_net_returns
 from app.execution import ExecutionEngine
 
 
@@ -29,30 +31,52 @@ class ValidationThresholds:
     primary_horizon: int = 5
     horizons: tuple[int, ...] = (1, 3, 5, 10)
 
+    @classmethod
+    def from_payload(cls, payload: dict[str, object]) -> "ValidationThresholds":
+        return cls(
+            min_ic_mean=float(payload.get("min_ic_mean", 0.02)),
+            min_icir=float(payload.get("min_icir", 0.5)),
+            max_abs_corr_with_selected=float(payload.get("max_abs_corr_with_selected", 0.7)),
+            max_signal_flip_rate=float(payload.get("max_signal_flip_rate", 0.35)),
+            stress_max_relative_drawdown_gap=float(payload.get("stress_max_relative_drawdown_gap", -0.10)),
+            primary_horizon=int(payload.get("primary_horizon", 5)),
+            horizons=tuple(int(item) for item in payload.get("horizons", [1, 3, 5, 10])),
+        )
+
 
 class FactorValidationAdapter:
-    STRESS_WINDOWS = (
-        ("covid_312", "2020-02-15", "2020-04-15"),
-        ("may_2021_crash", "2021-04-15", "2021-07-31"),
-        ("ftx_collapse", "2022-11-01", "2022-12-15"),
-        ("etf_pullback_2024", "2024-03-01", "2024-08-31"),
-    )
-
-    def __init__(self, artifact_store: ArtifactStore, thresholds: ValidationThresholds | None = None) -> None:
+    def __init__(
+        self,
+        artifact_store: ArtifactStore,
+        config_path: Path | None = None,
+        thresholds: ValidationThresholds | None = None,
+    ) -> None:
         self.artifact_store = artifact_store
-        self.thresholds = thresholds or ValidationThresholds()
         self.execution_engine = ExecutionEngine()
+        policy_payload = self._load_policy_payload(config_path)
+        self.policy_name = str(policy_payload.get("policy_name", "default_factor_validation"))
+        self.thresholds = thresholds or ValidationThresholds.from_payload(policy_payload.get("thresholds", {}))
+        self.stress_windows = [
+            (str(item["name"]), str(item["start"]), str(item["end"]))
+            for item in policy_payload.get("stress_windows", [])
+        ] or [
+            ("covid_312", "2020-02-15", "2020-04-15"),
+            ("may_2021_crash", "2021-04-15", "2021-07-31"),
+            ("ftx_collapse", "2022-11-01", "2022-12-15"),
+            ("etf_pullback_2024", "2024-03-01", "2024-08-31"),
+        ]
 
     def validate_factor_on_market(
         self,
         run_id: str,
         proposal: FactorProposal,
         factor_series: pd.Series,
+        market_df: pd.DataFrame,
         prices: pd.DataFrame,
         dataset_id: str,
         goal: ResearchGoal | None = None,
     ) -> TaskResult:
-        result = self._evaluate_single_asset_factor(proposal, factor_series, prices, dataset_id, goal)
+        result = self._evaluate_single_asset_factor(proposal, factor_series, market_df, prices, dataset_id, goal)
         task_dir = self.artifact_store.task_dir(run_id, "validate_factor_on_market")
         output_path = task_dir / f"{proposal.factor_id}.validation.json"
         output_path.write_text(json.dumps(result.model_dump(), ensure_ascii=False, indent=2), encoding="utf-8")
@@ -60,7 +84,7 @@ class FactorValidationAdapter:
             task_type="validate_factor_on_market",
             run_id=run_id,
             status="completed" if result.verdict != "reject" else "failed",
-            summary=f"因子 `{proposal.factor_id}` 验证结论：{result.verdict}",
+            summary=f"Factor `{proposal.factor_id}` validation verdict: {result.verdict}.",
             artifact_paths=[str(output_path)],
             payload=result.model_dump(),
         )
@@ -81,8 +105,9 @@ class FactorValidationAdapter:
             if item.sample_count > 0 and item.strategy_return < item.benchmark_return
         ]
         summary = (
-            f"因子 `{validation_result.factor_id}` 压力测试窗口数：{len(validation_result.stress_windows)}；"
-            f"相对基准偏弱窗口：{len(failing_windows)}"
+            f"Stress-tested `{validation_result.factor_id}` across "
+            f"{len(validation_result.stress_windows)} windows; relative underperformance windows: "
+            f"{len(failing_windows)}."
         )
         return TaskResult(
             task_type="stress_test_factor",
@@ -98,33 +123,33 @@ class FactorValidationAdapter:
         run_id: str,
         proposals: list[FactorProposal],
         factor_series_map: dict[str, pd.Series],
+        market_df: pd.DataFrame,
         prices: pd.DataFrame,
         dataset_id: str,
         goal: ResearchGoal | None = None,
     ) -> TaskResult:
         validations = {
             proposal.factor_id: self._evaluate_single_asset_factor(
-                proposal, factor_series_map[proposal.factor_id], prices, dataset_id, goal
+                proposal, factor_series_map[proposal.factor_id], market_df, prices, dataset_id, goal
             )
             for proposal in proposals
             if proposal.factor_id in factor_series_map
         }
-        orthogonality_matrix = self._build_orthogonality_matrix(proposals, factor_series_map)
+        orthogonality_matrix = self.build_orthogonality_matrix(proposals, factor_series_map)
         whitelist = [
             factor_id for factor_id, result in validations.items() if result.verdict in {"pass", "weak_pass"}
         ]
         selected_factors = self._select_whitelist_by_role(proposals, validations, orthogonality_matrix)
-        role_map = {proposal.factor_id: self._infer_role(proposal) for proposal in proposals}
+        role_map = {proposal.factor_id: self.infer_role(proposal) for proposal in proposals}
         factor_scores = {factor_id: result.score for factor_id, result in validations.items()}
         summary = (
-            f"共评估 {len(validations)} 个因子，"
-            f"入围白名单 {len(whitelist)} 个，"
-            f"推荐进入组合 {len(selected_factors)} 个。"
+            f"Evaluated {len(validations)} factors, whitelisted {len(whitelist)}, "
+            f"selected {len(selected_factors)} for composition."
         )
         sample_validation = next(iter(validations.values()), None)
         result = FactorPoolScreenResult(
             dataset_id=dataset_id,
-            instrument=prices.columns[0],
+            instrument=str(prices.columns[0]),
             screening_scope=sample_validation.screening_scope if sample_validation is not None else "full_sample",
             regime_name=sample_validation.regime_name if sample_validation is not None else None,
             regime_windows=sample_validation.regime_windows if sample_validation is not None else [],
@@ -154,13 +179,63 @@ class FactorValidationAdapter:
             payload={
                 **result.model_dump(),
                 "validation_results": {factor_id: item.model_dump() for factor_id, item in validations.items()},
+                "policy_name": self.policy_name,
             },
         )
+
+    def infer_role(self, proposal: FactorProposal) -> str:
+        if proposal.role and proposal.role != "alpha_misc":
+            return proposal.role
+        factor_id = proposal.factor_id.lower()
+        notes = proposal.notes.lower()
+        if "vol" in factor_id or "volatility" in factor_id or "risk" in notes:
+            return "vol_brake"
+        if "reentry" in factor_id or "rebound" in factor_id or "mean_reversion" in factor_id or "clv" in factor_id:
+            return "alpha_reentry"
+        if "overheat" in factor_id or "exhaustion" in factor_id or "deviation" in factor_id:
+            return "alpha_overheat"
+        if "regime" in factor_id or "beta" in factor_id:
+            return "beta_base"
+        if "trend" in factor_id or "momentum" in factor_id:
+            return "alpha_trend"
+        return "alpha_misc"
+
+    def build_orthogonality_matrix(
+        self,
+        proposals: list[FactorProposal],
+        factor_series_map: dict[str, pd.Series],
+    ) -> dict[str, dict[str, float]]:
+        adjusted_series: dict[str, pd.Series] = {}
+        for proposal in proposals:
+            factor_series = factor_series_map.get(proposal.factor_id)
+            if factor_series is None:
+                continue
+            factor_ts = factor_series.unstack("instrument").iloc[:, 0].astype(float)
+            adjusted_series[proposal.factor_id] = self.execution_engine.align_factor_direction(
+                factor_ts, proposal.expected_direction
+            )
+
+        factor_ids = list(adjusted_series.keys())
+        matrix: dict[str, dict[str, float]] = {factor_id: {} for factor_id in factor_ids}
+        for left_id in factor_ids:
+            for right_id in factor_ids:
+                joined = pd.concat([adjusted_series[left_id], adjusted_series[right_id]], axis=1).dropna()
+                corr = float(joined.iloc[:, 0].corr(joined.iloc[:, 1])) if not joined.empty else 0.0
+                matrix[left_id][right_id] = corr
+        return matrix
+
+    def _load_policy_payload(self, config_path: Path | None) -> dict[str, object]:
+        default_path = self.artifact_store.experiments_dir.parent / "configs" / "policies" / "factor_validation.json"
+        path = config_path or default_path
+        if not path.exists():
+            return {}
+        return json.loads(path.read_text(encoding="utf-8"))
 
     def _evaluate_single_asset_factor(
         self,
         proposal: FactorProposal,
         factor_series: pd.Series,
+        market_df: pd.DataFrame,
         prices: pd.DataFrame,
         dataset_id: str,
         goal: ResearchGoal | None = None,
@@ -170,8 +245,9 @@ class FactorValidationAdapter:
         price_ts = prices.iloc[:, 0].astype(float)
         aligned_factor = self.execution_engine.align_factor_direction(factor_ts, proposal.expected_direction)
         exposure = self.execution_engine.factor_to_exposure(aligned_factor)
-        strategy_returns = (exposure * price_ts.pct_change().shift(-1).fillna(0.0)).rename("strategy_returns")
-        benchmark_returns = price_ts.pct_change().shift(-1).fillna(0.0).rename("benchmark_returns")
+        single_asset_execution = compute_single_asset_net_returns(market_df, exposure)
+        strategy_returns = single_asset_execution.strategy_returns
+        benchmark_returns = single_asset_execution.benchmark_returns
         screening_scope, regime_name, regime_windows, regime_mask = self._resolve_regime(goal, price_ts.index)
 
         ic_by_horizon: dict[str, float] = {}
@@ -252,7 +328,7 @@ class FactorValidationAdapter:
         price_ts: pd.Series,
     ) -> list[StressWindowResult]:
         windows: list[StressWindowResult] = []
-        for name, start, end in self.STRESS_WINDOWS:
+        for name, start, end in self.stress_windows:
             window_factor = aligned_factor.loc[start:end]
             window_strategy = strategy_returns.loc[start:end]
             window_benchmark = benchmark_returns.loc[start:end]
@@ -289,30 +365,6 @@ class FactorValidationAdapter:
             )
         return windows
 
-    def _build_orthogonality_matrix(
-        self,
-        proposals: list[FactorProposal],
-        factor_series_map: dict[str, pd.Series],
-    ) -> dict[str, dict[str, float]]:
-        adjusted_series: dict[str, pd.Series] = {}
-        for proposal in proposals:
-            factor_series = factor_series_map.get(proposal.factor_id)
-            if factor_series is None:
-                continue
-            factor_ts = factor_series.unstack("instrument").iloc[:, 0].astype(float)
-            adjusted_series[proposal.factor_id] = self.execution_engine.align_factor_direction(
-                factor_ts, proposal.expected_direction
-            )
-
-        factor_ids = list(adjusted_series.keys())
-        matrix: dict[str, dict[str, float]] = {factor_id: {} for factor_id in factor_ids}
-        for left_id in factor_ids:
-            for right_id in factor_ids:
-                joined = pd.concat([adjusted_series[left_id], adjusted_series[right_id]], axis=1).dropna()
-                corr = float(joined.iloc[:, 0].corr(joined.iloc[:, 1])) if not joined.empty else 0.0
-                matrix[left_id][right_id] = corr
-        return matrix
-
     def _select_whitelist_by_role(
         self,
         proposals: list[FactorProposal],
@@ -330,7 +382,7 @@ class FactorValidationAdapter:
             result = validations[proposal.factor_id]
             if result.verdict == "reject":
                 continue
-            role = self._infer_role(proposal)
+            role = self.infer_role(proposal)
             if role in selected_roles:
                 continue
             if any(
@@ -342,23 +394,6 @@ class FactorValidationAdapter:
             selected.append(proposal.factor_id)
             selected_roles.add(role)
         return selected
-
-    def _infer_role(self, proposal: FactorProposal) -> str:
-        if proposal.role and proposal.role != "alpha_misc":
-            return proposal.role
-        factor_id = proposal.factor_id.lower()
-        notes = proposal.notes.lower()
-        if "vol" in factor_id or "volatility" in factor_id or "risk" in notes:
-            return "vol_brake"
-        if "reentry" in factor_id or "rebound" in factor_id or "mean_reversion" in factor_id or "clv" in factor_id:
-            return "alpha_reentry"
-        if "overheat" in factor_id or "exhaustion" in factor_id or "deviation" in factor_id:
-            return "alpha_overheat"
-        if "regime" in factor_id or "beta" in factor_id:
-            return "beta_base"
-        if "trend" in factor_id or "momentum" in factor_id:
-            return "alpha_trend"
-        return "alpha_misc"
 
     def _resolve_regime(
         self,
@@ -428,9 +463,7 @@ class FactorValidationAdapter:
     def _fails_decay(self, ic_by_horizon: dict[str, float]) -> bool:
         ic1 = ic_by_horizon.get("1", 0.0)
         ic3 = ic_by_horizon.get("3", 0.0)
-        if ic1 > 0 and ic3 < 0:
-            return True
-        return False
+        return bool(ic1 > 0 and ic3 < 0)
 
     def _fails_stress(self, stress_windows: list[StressWindowResult]) -> bool:
         for window in stress_windows:
